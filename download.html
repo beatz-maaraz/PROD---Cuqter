@@ -1,133 +1,166 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en">
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Download Cuqter - Stay Connected Everywhere</title>
-    <link rel="icon" type="image/png" href="File/icon/white with black.png" />
+    <link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <style>
-        body {
-            font-family: 'Hanken Grotesk', sans-serif;
-            background-color: #141219;
-            color: #e6e0ea;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .glass-card {
-            background: rgba(26, 24, 31, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .hero-gradient {
-            background: radial-gradient(circle at 50% -20%, #4c3f74 0%, #141219 70%);
-        }
-    </style>
-    <script id="tailwind-config">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     "colors": {
-                        "error": "#ffb4ab",
-                        "background": "#141219",
-                        "tertiary-fixed": "#e8e0ec",
-                        "on-secondary-fixed": "#220e48",
-                        "tertiary": "#d6ceda",
-                        "on-error": "#690005",
-                        "surface-container-low": "#1d1a22",
-                        "outline": "#948f9a",
-                        "text-secondary": "#9D98A6",
-                        "primary-fixed": "#e8ddff",
-                        "on-tertiary-fixed-variant": "#49454f",
-                        "on-error-container": "#ffdad6",
-                        "primary-container": "#bdadea",
-                        "primary-fixed-dim": "#cebdfc",
-                        "surface-bright": "#3b3840",
-                        "on-background": "#e6e0ea",
-                        "secondary-fixed-dim": "#d1bcff",
-                        "secondary-fixed": "#eaddff",
-                        "on-secondary-fixed-variant": "#4e3c77",
-                        "surface-dim": "#141219",
-                        "inverse-on-surface": "#322f37",
-                        "on-primary-fixed-variant": "#4c3e73",
-                        "on-primary-container": "#4c3f74",
-                        "on-tertiary-fixed": "#1d1a22",
-                        "surface-tint": "#cebdfc",
-                        "text-primary": "#F2F0F5",
-                        "surface-variant": "#36333b",
-                        "surface-container-high": "#2b2930",
-                        "surface-container": "#211e26",
-                        "primary": "#d8caff",
-                        "surface-container-highest": "#36333b",
-                        "outline-variant": "#48454f",
-                        "on-secondary": "#37255e",
-                        "on-primary": "#35285b",
-                        "on-surface": "#e6e0ea",
-                        "surface-elevated": "#25232A",
-                        "inverse-surface": "#e6e0ea",
-                        "surface-container-lowest": "#0f0d14",
-                        "on-secondary-container": "#c0aaed",
-                        "status-active": "#25D366",
-                        "error-container": "#93000a",
-                        "tertiary-fixed-dim": "#cbc4d0",
-                        "tertiary-container": "#bab3bf",
-                        "error-red": "#FF4D4D",
-                        "secondary": "#d1bcff",
-                        "on-tertiary": "#332f38",
-                        "on-surface-variant": "#cac4d0",
-                        "secondary-container": "#4e3c77",
-                        "on-tertiary-container": "#49454f",
-                        "surface": "#141219",
-                        "on-primary-fixed": "#1f1145",
-                        "inverse-primary": "#64568d"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
+                        "primary": "#0f4c81",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#d3e3fd",
+                        "on-primary-container": "#041e49",
+                        "secondary": "#475569",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#f1f5f9",
+                        "on-secondary-container": "#0f172a",
+                        "background": "#f8fafc",
+                        "on-background": "#0f172a",
+                        "surface": "#ffffff",
+                        "on-surface": "#0f172a",
+                        "surface-variant": "#f1f5f9",
+                        "on-surface-variant": "#475569",
+                        "text-primary": "#0f172a",
+                        "text-secondary": "#475569",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f8fafc",
+                        "surface-container": "#f1f5f9",
+                        "surface-container-high": "#e2e8f0",
+                        "surface-container-highest": "#cbd5e1"
                     },
                     "fontFamily": {
-                        "headline-md": ["Hanken Grotesk"],
-                        "label-sm": ["Hanken Grotesk"],
-                        "body-md": ["Hanken Grotesk"],
-                        "display-lg": ["Hanken Grotesk"],
-                        "title-lg": ["Hanken Grotesk"],
-                        "body-sm": ["Hanken Grotesk"]
-                    },
-                    "fontSize": {
-                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
-                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md-mobile": ["Inter"]
                     }
-                },
-            },
+                }
+            }
         }
     </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Extreme Glossy 3D Cards */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(241,245,249,0.8) 100%);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-top: 2px solid rgba(255,255,255,1);
+            border-left: 2px solid rgba(255,255,255,1);
+            box-shadow: 
+                10px 15px 25px rgba(15, 23, 42, 0.1), 
+                -10px -10px 20px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(255,255,255,0.8),
+                inset -2px -2px 5px rgba(0,0,0,0.03);
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Glossy glare effect for cards */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
+        }
+        .bento-card:hover::before {
+            left: 200%;
+        }
+        
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                15px 25px 35px rgba(15, 23, 42, 0.15), 
+                -15px -15px 25px rgba(255, 255, 255, 1),
+                inset 2px 2px 5px rgba(255,255,255,0.9);
+            border-color: #ffffff;
+        }
+
+        /* Glossy 3D Buttons */
+        .bg-primary {
+            background: linear-gradient(180deg, #1e6bb8 0%, #0f4c81 100%);
+            border: none;
+            border-bottom: 4px solid #082d4f;
+            border-top: 1px solid #4a98e8;
+            box-shadow: 
+                0 6px 12px rgba(15, 76, 129, 0.3),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bg-primary:hover {
+            background: linear-gradient(180deg, #247dd4 0%, #115794 100%);
+            box-shadow: 
+                0 8px 16px rgba(15, 76, 129, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.5);
+        }
+        .bg-primary:active {
+            transform: translateY(4px) !important;
+            border-bottom: 0px solid #082d4f;
+            box-shadow: 
+                0 2px 4px rgba(15, 76, 129, 0.3),
+                inset 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 4px;
+        }
+        
+        .border-primary {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border: 2px solid #0f4c81;
+            border-bottom: 4px solid #0f4c81;
+            box-shadow: 
+                0 4px 8px rgba(15, 23, 42, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 1);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .border-primary:active {
+            transform: translateY(2px) !important;
+            border-bottom: 2px solid #0f4c81;
+            box-shadow: 
+                0 2px 4px rgba(15, 23, 42, 0.1),
+                inset 0 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2px;
+        }
+        
+    </style>
+    
 </head>
 
 <body class="flex flex-col min-h-screen">
     <!-- TopNavBar -->
-    <header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5">
+    <header class="fixed top-0 w-full z-50 bg-surface/80  backdrop-blur-xl border-b border-slate-200">
         <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
             <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition-opacity">
                 <span class="font-display-lg text-display-lg font-bold text-primary tracking-tighter">Cuqter</span>
@@ -157,14 +190,14 @@
         </div>
         <!-- Mobile Menu Overlay -->
         <div id="mobile-menu"
-            class="hidden md:hidden fixed top-[73px] left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-white/5 py-6 px-6 flex flex-col gap-4 z-40 transition-all duration-300">
-            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5"
+            class="hidden md:hidden fixed top-[73px] left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-slate-200 py-6 px-6 flex flex-col gap-4 z-40 transition-all duration-300">
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200"
                 href="features.html">Features</a>
-            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5"
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200"
                 href="privacy.html">Privacy</a>
-            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5"
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200"
                 href="help_center.html">Help Center</a>
-            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5"
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200"
                 href="#">Blog</a>
             <div class="flex flex-col gap-2 mt-2">
                 <a class="border border-primary text-primary font-bold px-6 py-3 rounded-full text-center hover:bg-primary/10 active:scale-95 transition-all text-body-md block"
@@ -271,7 +304,7 @@
                     </div>
                     <div class="relative">
                         <div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full opacity-30"></div>
-                        <img alt="Cuqter Sync" class="rounded-2xl shadow-2xl relative z-10 border border-white/5"
+                        <img alt="Cuqter Sync" class="rounded-2xl shadow-2xl relative z-10 border border-slate-200"
                             data-alt="A high-end product photography shot of a sleek modern smartphone and a slim laptop placed together on a minimalist dark stone desk. Both screens display a clean messaging interface with deep purple accents and vibrant chat bubbles, illustrating a seamless cross-platform experience. The lighting is cinematic with subtle purple rim lighting against a moody, atmospheric dark background. The composition is clean and professional, conveying a high-tech and sophisticated brand identity."
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVk36ynvmTCPOQ8Sur-ERstD4NfPFBf963gcI96Cu00BHujk9Ttt0egADSt3-sk3bYn47Bv-mVZy5W5muSMoagB4sPoWz_dMGN2MepEthzbp9m1vMIy4L99lNaugOyZrj0lTNVs2dBsOKNAYZTwBXZaWNEh3zGYOHNT7l6EHKj3VlbzSHFL0Uyt-8vt89auFh5wJI-tGoVO2s_4Sq1p24cbHh_wYr2JY6sTN_K7_mk6iHR7J_nSgE0PcXnmYkH94EAlJnH4caCCFSk" />
                     </div>
@@ -337,7 +370,7 @@
         </section>
     </main>
     <!-- Footer -->
-    <footer class="w-full mt-auto bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+    <footer class="w-full mt-auto bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-slate-200">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
             <div class="col-span-2 md:col-span-1">
                 <span class="font-headline-md text-headline-md font-bold text-on-surface mb-6 block">Cuqter</span>
@@ -377,7 +410,7 @@
             </div>
         </div>
         <div
-            class="max-w-7xl mx-auto px-6 py-8 border-t border-white/5 flex justify-between items-center flex-wrap gap-4">
+            class="max-w-7xl mx-auto px-6 py-8 border-t border-slate-200 flex justify-between items-center flex-wrap gap-4">
             <p class="font-body-sm text-body-sm text-text-secondary">© 2024 Cuqter Inc. All rights reserved.</p>
             <div class="flex gap-6">
                 <span class="material-symbols-outlined text-text-secondary hover:text-primary cursor-pointer"
@@ -387,7 +420,7 @@
             </div>
         </div>
     </footer>
-    <script type="module" src="js/tilt.js"></script>
+    <script type="module" src="/js/tilt.js"></script>
     <script>
         // Micro-interaction for buttons
         document.querySelectorAll('button, a').forEach(el => {

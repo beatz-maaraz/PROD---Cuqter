@@ -1,140 +1,163 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en"><head>
+<html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Features - Cuqter</title>
-<link rel="icon" type="image/png" href="File/icon/white with black.png" />
+<link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#0f4c81",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#d3e3fd",
+                        "on-primary-container": "#041e49",
+                        "secondary": "#475569",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#f1f5f9",
+                        "on-secondary-container": "#0f172a",
+                        "background": "#f8fafc",
+                        "on-background": "#0f172a",
+                        "surface": "#ffffff",
+                        "on-surface": "#0f172a",
+                        "surface-variant": "#f1f5f9",
+                        "on-surface-variant": "#475569",
+                        "text-primary": "#0f172a",
+                        "text-secondary": "#475569",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f8fafc",
+                        "surface-container": "#f1f5f9",
+                        "surface-container-high": "#e2e8f0",
+                        "surface-container-highest": "#cbd5e1"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md-mobile": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
         }
-        .hero-gradient {
-            background: radial-gradient(circle at 50% 0%, #35285b 0%, #141219 70%);
+        
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
         }
-        .glow-effect {
+
+        /* Extreme Glossy 3D Cards */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(241,245,249,0.8) 100%);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-top: 2px solid rgba(255,255,255,1);
+            border-left: 2px solid rgba(255,255,255,1);
+            box-shadow: 
+                10px 15px 25px rgba(15, 23, 42, 0.1), 
+                -10px -10px 20px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(255,255,255,0.8),
+                inset -2px -2px 5px rgba(0,0,0,0.03);
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Glossy glare effect for cards */
+        .glass-panel::before {
+            content: '';
             position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(206, 189, 252, 0.15) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
         }
-        body {
-            background-color: #141219;
-            color: #e6e0ea;
-            font-family: 'Hanken Grotesk', sans-serif;
-            overflow-x: hidden;
+        .bento-card:hover::before {
+            left: 200%;
         }
+        
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                15px 25px 35px rgba(15, 23, 42, 0.15), 
+                -15px -15px 25px rgba(255, 255, 255, 1),
+                inset 2px 2px 5px rgba(255,255,255,0.9);
+            border-color: #ffffff;
+        }
+
+        /* Glossy 3D Buttons */
+        .bg-primary {
+            background: linear-gradient(180deg, #1e6bb8 0%, #0f4c81 100%);
+            border: none;
+            border-bottom: 4px solid #082d4f;
+            border-top: 1px solid #4a98e8;
+            box-shadow: 
+                0 6px 12px rgba(15, 76, 129, 0.3),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bg-primary:hover {
+            background: linear-gradient(180deg, #247dd4 0%, #115794 100%);
+            box-shadow: 
+                0 8px 16px rgba(15, 76, 129, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.5);
+        }
+        .bg-primary:active {
+            transform: translateY(4px) !important;
+            border-bottom: 0px solid #082d4f;
+            box-shadow: 
+                0 2px 4px rgba(15, 76, 129, 0.3),
+                inset 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 4px;
+        }
+        
+        .border-primary {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border: 2px solid #0f4c81;
+            border-bottom: 4px solid #0f4c81;
+            box-shadow: 
+                0 4px 8px rgba(15, 23, 42, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 1);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .border-primary:active {
+            transform: translateY(2px) !important;
+            border-bottom: 2px solid #0f4c81;
+            box-shadow: 
+                0 2px 4px rgba(15, 23, 42, 0.1),
+                inset 0 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2px;
+        }
+        
     </style>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "on-primary-container": "#4c3f74",
-                    "on-surface": "#e6e0ea",
-                    "tertiary-container": "#bab3bf",
-                    "on-error-container": "#ffdad6",
-                    "on-surface-variant": "#cac4d0",
-                    "on-error": "#690005",
-                    "on-secondary": "#37255e",
-                    "surface-tint": "#cebdfc",
-                    "primary": "#d8caff",
-                    "secondary-container": "#4e3c77",
-                    "tertiary": "#d6ceda",
-                    "background": "#141219",
-                    "surface-elevated": "#25232A",
-                    "primary-container": "#bdadea",
-                    "secondary-fixed-dim": "#d1bcff",
-                    "tertiary-fixed-dim": "#cbc4d0",
-                    "surface-bright": "#3b3840",
-                    "text-secondary": "#9D98A6",
-                    "surface": "#141219",
-                    "surface-container-highest": "#36333b",
-                    "error-container": "#93000a",
-                    "secondary": "#d1bcff",
-                    "on-background": "#e6e0ea",
-                    "on-secondary-fixed": "#220e48",
-                    "status-active": "#25D366",
-                    "on-secondary-container": "#c0aaed",
-                    "on-tertiary": "#332f38",
-                    "outline": "#948f9a",
-                    "inverse-on-surface": "#322f37",
-                    "error-red": "#FF4D4D",
-                    "surface-container-low": "#1d1a22",
-                    "on-tertiary-container": "#49454f",
-                    "surface-container-lowest": "#0f0d14",
-                    "text-primary": "#F2F0F5",
-                    "primary-fixed": "#e8ddff",
-                    "on-secondary-fixed-variant": "#4e3c77",
-                    "on-tertiary-fixed-variant": "#49454f",
-                    "surface-dim": "#141219",
-                    "primary-fixed-dim": "#cebdfc",
-                    "inverse-surface": "#e6e0ea",
-                    "inverse-primary": "#64568d",
-                    "on-primary-fixed": "#1f1145",
-                    "secondary-fixed": "#eaddff",
-                    "on-primary-fixed-variant": "#4c3e73",
-                    "error": "#ffb4ab",
-                    "outline-variant": "#48454f",
-                    "surface-container-high": "#2b2930",
-                    "on-primary": "#35285b",
-                    "surface-variant": "#36333b",
-                    "surface-container": "#211e26",
-                    "on-tertiary-fixed": "#1d1a22",
-                    "tertiary-fixed": "#e8e0ec"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "bubble-gap": "4px",
-                    "container-padding-desktop": "24px",
-                    "gutter": "12px",
-                    "container-padding-mobile": "16px",
-                    "unit": "4px",
-                    "list-item-height": "72px"
-            },
-            "fontFamily": {
-                    "body-md": ["Hanken Grotesk"],
-                    "label-sm": ["Hanken Grotesk"],
-                    "headline-md": ["Hanken Grotesk"],
-                    "body-sm": ["Hanken Grotesk"],
-                    "title-lg": ["Hanken Grotesk"],
-                    "display-lg": ["Hanken Grotesk"],
-                    "headline-md-mobile": ["Hanken Grotesk"]
-            },
-            "fontSize": {
-                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
-                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                    "headline-md-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
-            }
-          },
-        },
-      }
-    </script>
+
 </head>
-<body class="bg-surface text-on-surface font-body-md selection:bg-primary/30">
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
 <!-- TopNavBar from COMPONENTS_3 -->
-<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5">
+<nav class="fixed top-0 w-full z-50 bg-surface/80  backdrop-blur-xl border-b border-slate-200">
 <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
 <a href="index.html" class="font-display-lg text-display-lg font-bold text-primary tracking-tighter hover:opacity-90 transition-opacity">Cuqter</a>
 <div class="hidden md:flex gap-8 items-center">
@@ -152,11 +175,11 @@
 </div>
 </div>
 <!-- Mobile Menu Overlay -->
-<div id="mobile-menu" class="hidden md:hidden fixed top-[73px] left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-white/5 py-6 px-6 flex flex-col gap-4 z-40 transition-all duration-300">
-    <a class="text-primary font-bold py-2 border-b border-white/5" href="features.html">Features</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5" href="privacy.html">Privacy</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5" href="help_center.html">Help Center</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5" href="#">Blog</a>
+<div id="mobile-menu" class="hidden md:hidden fixed top-[73px] left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-slate-200 py-6 px-6 flex flex-col gap-4 z-40 transition-all duration-300">
+    <a class="text-primary font-bold py-2 border-b border-slate-200" href="features.html">Features</a>
+    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="privacy.html">Privacy</a>
+    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="help_center.html">Help Center</a>
+    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="#">Blog</a>
     <div class="flex flex-col gap-2 mt-2">
         <a class="border border-primary text-primary font-bold px-6 py-3 rounded-full text-center hover:bg-primary/10 active:scale-95 transition-all text-body-md block" href="web_app.html">Launch Web</a>
         <a class="bg-primary text-on-primary font-bold px-6 py-3 rounded-full text-center hover:opacity-90 active:scale-95 transition-all text-body-md block" href="download.html">Download</a>
@@ -218,7 +241,7 @@
 </div>
 </section>
 <!-- Feature 2: High Fidelity (using IMAGE_11) -->
-<section class="bg-surface-container-low/30 relative py-32 border-y border-white/5">
+<section class="bg-surface-container-low/30 relative py-32 border-y border-slate-200">
 <div class="max-w-7xl mx-auto px-6">
 <div class="grid md:grid-cols-2 gap-20 items-center">
 <div>
@@ -353,7 +376,7 @@
 </section>
 </main>
 <!-- Footer from COMPONENTS_3 -->
-<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5 w-full mt-auto">
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-slate-200 w-full mt-auto">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
 <div class="col-span-2 md:col-span-1">
 <div class="font-headline-md text-headline-md font-bold text-on-surface mb-4">Cuqter</div>
@@ -384,7 +407,7 @@
 </ul>
 </div>
 </div>
-<div class="max-w-7xl mx-auto px-6 py-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="max-w-7xl mx-auto px-6 py-6 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
 <div class="font-body-sm text-body-sm text-text-secondary">© 2024 Cuqter Inc. All rights reserved.</div>
 <div class="flex gap-6">
 <a class="text-text-secondary hover:text-primary opacity-80 hover:opacity-100 transition-all" href="#">Twitter</a>
@@ -392,7 +415,7 @@
 </div>
 </div>
 </footer>
-<script type="module" src="js/tilt.js"></script>
+<script type="module" src="/js/tilt.js"></script>
 <script>
     // Micro-interactions for scrolling and reveal
     window.addEventListener('scroll', () => {

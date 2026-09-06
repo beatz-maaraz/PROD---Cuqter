@@ -1,132 +1,163 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en"><head>
+<html lang="en"><head>
 <meta charset="utf-8"/>
 <title>Help Center</title>
-<link rel="icon" type="image/png" href="File/icon/white with black.png" />
+<link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<style>
-        body {
-            font-family: 'Hanken Grotesk', sans-serif;
-            background-color: #141219;
-            color: #e6e0ea;
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#0f4c81",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#d3e3fd",
+                        "on-primary-container": "#041e49",
+                        "secondary": "#475569",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#f1f5f9",
+                        "on-secondary-container": "#0f172a",
+                        "background": "#f8fafc",
+                        "on-background": "#0f172a",
+                        "surface": "#ffffff",
+                        "on-surface": "#0f172a",
+                        "surface-variant": "#f1f5f9",
+                        "on-surface-variant": "#475569",
+                        "text-primary": "#0f172a",
+                        "text-secondary": "#475569",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f8fafc",
+                        "surface-container": "#f1f5f9",
+                        "surface-container-high": "#e2e8f0",
+                        "surface-container-highest": "#cbd5e1"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md-mobile": ["Inter"]
+                    }
+                }
+            }
         }
+    </script>
+<style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Extreme Glossy 3D Cards */
         .glass-panel {
-            background: rgba(26, 24, 31, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(241,245,249,0.8) 100%);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-top: 2px solid rgba(255,255,255,1);
+            border-left: 2px solid rgba(255,255,255,1);
+            box-shadow: 
+                10px 15px 25px rgba(15, 23, 42, 0.1), 
+                -10px -10px 20px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(255,255,255,0.8),
+                inset -2px -2px 5px rgba(0,0,0,0.03);
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
         }
-        .hero-gradient {
-            background: radial-gradient(circle at top right, rgba(216, 202, 255, 0.08), transparent 40%),
-                        radial-gradient(circle at bottom left, rgba(78, 60, 119, 0.1), transparent 40%);
+        
+        /* Glossy glare effect for cards */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
         }
+        .bento-card:hover::before {
+            left: 200%;
+        }
+        
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                15px 25px 35px rgba(15, 23, 42, 0.15), 
+                -15px -15px 25px rgba(255, 255, 255, 1),
+                inset 2px 2px 5px rgba(255,255,255,0.9);
+            border-color: #ffffff;
+        }
+
+        /* Glossy 3D Buttons */
+        .bg-primary {
+            background: linear-gradient(180deg, #1e6bb8 0%, #0f4c81 100%);
+            border: none;
+            border-bottom: 4px solid #082d4f;
+            border-top: 1px solid #4a98e8;
+            box-shadow: 
+                0 6px 12px rgba(15, 76, 129, 0.3),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bg-primary:hover {
+            background: linear-gradient(180deg, #247dd4 0%, #115794 100%);
+            box-shadow: 
+                0 8px 16px rgba(15, 76, 129, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.5);
+        }
+        .bg-primary:active {
+            transform: translateY(4px) !important;
+            border-bottom: 0px solid #082d4f;
+            box-shadow: 
+                0 2px 4px rgba(15, 76, 129, 0.3),
+                inset 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 4px;
+        }
+        
+        .border-primary {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border: 2px solid #0f4c81;
+            border-bottom: 4px solid #0f4c81;
+            box-shadow: 
+                0 4px 8px rgba(15, 23, 42, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 1);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .border-primary:active {
+            transform: translateY(2px) !important;
+            border-bottom: 2px solid #0f4c81;
+            box-shadow: 
+                0 2px 4px rgba(15, 23, 42, 0.1),
+                inset 0 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2px;
+        }
+        
     </style>
-<script id="tailwind-config">
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              "colors": {
-                      "on-primary-container": "#4c3f74",
-                      "on-surface": "#e6e0ea",
-                      "tertiary-container": "#bab3bf",
-                      "on-error-container": "#ffdad6",
-                      "on-surface-variant": "#cac4d0",
-                      "on-error": "#690005",
-                      "on-secondary": "#37255e",
-                      "surface-tint": "#cebdfc",
-                      "primary": "#d8caff",
-                      "secondary-container": "#4e3c77",
-                      "tertiary": "#d6ceda",
-                      "background": "#141219",
-                      "surface-elevated": "#25232A",
-                      "primary-container": "#bdadea",
-                      "secondary-fixed-dim": "#d1bcff",
-                      "tertiary-fixed-dim": "#cbc4d0",
-                      "surface-bright": "#3b3840",
-                      "text-secondary": "#9D98A6",
-                      "surface": "#141219",
-                      "surface-container-highest": "#36333b",
-                      "error-container": "#93000a",
-                      "secondary": "#d1bcff",
-                      "on-background": "#e6e0ea",
-                      "on-secondary-fixed": "#220e48",
-                      "status-active": "#25D366",
-                      "on-secondary-container": "#c0aaed",
-                      "on-tertiary": "#332f38",
-                      "outline": "#948f9a",
-                      "inverse-on-surface": "#322f37",
-                      "error-red": "#FF4D4D",
-                      "surface-container-low": "#1d1a22",
-                      "on-tertiary-container": "#49454f",
-                      "surface-container-lowest": "#0f0d14",
-                      "text-primary": "#F2F0F5",
-                      "primary-fixed": "#e8ddff",
-                      "on-secondary-fixed-variant": "#4e3c77",
-                      "on-tertiary-fixed-variant": "#49454f",
-                      "surface-dim": "#141219",
-                      "primary-fixed-dim": "#cebdfc",
-                      "inverse-surface": "#e6e0ea",
-                      "inverse-primary": "#64568d",
-                      "on-primary-fixed": "#1f1145",
-                      "secondary-fixed": "#eaddff",
-                      "on-primary-fixed-variant": "#4c3e73",
-                      "error": "#ffb4ab",
-                      "outline-variant": "#48454f",
-                      "surface-container-high": "#2b2930",
-                      "on-primary": "#35285b",
-                      "surface-variant": "#36333b",
-                      "surface-container": "#211e26",
-                      "on-tertiary-fixed": "#1d1a22",
-                      "tertiary-fixed": "#e8e0ec"
-              },
-              "borderRadius": {
-                      "DEFAULT": "0.25rem",
-                      "lg": "0.5rem",
-                      "xl": "0.75rem",
-                      "full": "9999px"
-              },
-              "spacing": {
-                      "bubble-gap": "4px",
-                      "container-padding-desktop": "24px",
-                      "gutter": "12px",
-                      "container-padding-mobile": "16px",
-                      "unit": "4px",
-                      "list-item-height": "72px"
-              },
-              "fontFamily": {
-                      "body-md": ["Hanken Grotesk"],
-                      "label-sm": ["Hanken Grotesk"],
-                      "headline-md": ["Hanken Grotesk"],
-                      "body-sm": ["Hanken Grotesk"],
-                      "title-lg": ["Hanken Grotesk"],
-                      "display-lg": ["Hanken Grotesk"],
-                      "headline-md-mobile": ["Hanken Grotesk"]
-              },
-              "fontSize": {
-                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                      "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
-                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                      "headline-md-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
-              }
-            },
-          },
-        }
-    </script>
+
 </head>
-<body class="bg-surface text-on-surface selection:bg-primary/30 selection:text-primary min-h-screen flex flex-col">
+<body class="bg-background text-on-surface selection:bg-primary/30 selection:text-primary min-h-screen flex flex-col">
 <!-- TopNavBar from Shared Components -->
-<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5">
+<nav class="fixed top-0 w-full z-50 bg-surface/80  backdrop-blur-xl border-b border-slate-200">
 <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
 <a href="index.html" class="font-display-lg text-display-lg font-bold text-primary tracking-tighter hover:opacity-90 transition-opacity">Cuqter</a>
 <div class="hidden md:flex items-center space-x-8">
@@ -148,11 +179,11 @@
 </div>
 </div>
 <!-- Mobile Menu Overlay -->
-<div id="mobile-menu" class="hidden md:hidden fixed top-[73px] left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-white/5 py-6 px-6 flex flex-col gap-4 z-40 transition-all duration-300">
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5" href="features.html">Features</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5" href="privacy.html">Privacy</a>
-    <a class="text-primary font-bold py-2 border-b border-white/5" href="help_center.html">Help Center</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-white/5" href="#">Blog</a>
+<div id="mobile-menu" class="hidden md:hidden fixed top-[73px] left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-slate-200 py-6 px-6 flex flex-col gap-4 z-40 transition-all duration-300">
+    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="features.html">Features</a>
+    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="privacy.html">Privacy</a>
+    <a class="text-primary font-bold py-2 border-b border-slate-200" href="help_center.html">Help Center</a>
+    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="#">Blog</a>
     <div class="flex flex-col gap-2 mt-2">
         <a class="border border-primary text-primary font-bold px-6 py-3 rounded-full text-center hover:bg-primary/10 active:scale-95 transition-all text-body-md block" href="web_app.html">Launch Web</a>
         <a class="bg-primary text-on-primary font-bold px-6 py-3 rounded-full text-center hover:opacity-90 active:scale-95 transition-all text-body-md block" href="download.html">Download</a>
@@ -167,7 +198,7 @@
 <span class="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-text-secondary group-focus-within:text-primary transition-colors">search</span>
 <input id="search-input" class="w-full bg-surface-elevated border border-white/10 rounded-full py-5 pl-16 pr-6 font-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all shadow-xl" placeholder="Search for articles, guides, and more..." type="text" autocomplete="off"/>
 <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-<kbd class="hidden md:inline-flex items-center gap-1 px-2 py-1 bg-surface-container-highest border border-white/5 rounded text-[10px] text-text-secondary">
+<kbd class="hidden md:inline-flex items-center gap-1 px-2 py-1 bg-surface-container-highest border border-slate-200 rounded text-[10px] text-text-secondary">
 <span class="material-symbols-outlined text-xs">keyboard_command_key</span>K
                     </kbd>
 </div>
@@ -277,7 +308,7 @@
 </div>
 <!-- Secondary Featured Cards -->
 <div class="flex flex-col gap-6">
-<div class="bg-surface-elevated p-8 rounded-3xl flex-1 border border-white/5 hover:border-primary/20 transition-all flex flex-col justify-between">
+<div class="bg-surface-elevated p-8 rounded-3xl flex-1 border border-slate-200 hover:border-primary/20 transition-all flex flex-col justify-between">
 <div>
 <h4 class="font-title-lg text-title-lg text-text-primary mb-2">Cuqter Community</h4>
 <p class="font-body-sm text-text-secondary">Join over 50,000 users in our official Discord server for real-time help.</p>
@@ -311,7 +342,7 @@
 <button class="bg-primary text-on-primary px-10 py-4 rounded-full font-bold flex items-center justify-center gap-2 cursor-pointer">
 <span class="material-symbols-outlined">mail</span> Contact Support
                     </button>
-<button class="bg-surface-container-highest text-text-primary px-10 py-4 rounded-full font-bold border border-white/5 hover:bg-surface-bright transition-colors cursor-pointer" data-article-id="markdown-guide">
+<button class="bg-surface-container-highest text-text-primary px-10 py-4 rounded-full font-bold border border-slate-200 hover:bg-surface-bright transition-colors cursor-pointer" data-article-id="markdown-guide">
                         Developer Documentation
                     </button>
 </div>
@@ -319,7 +350,7 @@
 </section>
 </main>
 <!-- Footer from Shared Components -->
-<footer class="w-full mt-auto bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+<footer class="w-full mt-auto bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-slate-200">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
 <div class="col-span-2 md:col-span-1">
 <div class="font-headline-md text-headline-md font-bold text-on-surface mb-4">Cuqter</div>
@@ -351,7 +382,7 @@
 </ul>
 </div>
 </div>
-<div class="max-w-7xl mx-auto px-6 py-8 border-t border-white/5 text-center md:text-left">
+<div class="max-w-7xl mx-auto px-6 py-8 border-t border-slate-200 text-center md:text-left">
 <p class="text-text-secondary font-body-sm">© 2024 Cuqter Inc. All rights reserved.</p>
 </div>
 </footer>
@@ -364,7 +395,7 @@
     <!-- Modal Content Panel -->
     <div id="modal-panel" class="relative w-full max-w-2xl bg-surface-elevated/95 backdrop-blur-2xl border border-white/10 rounded-[2rem] shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[85vh]">
         <!-- Header -->
-        <div class="flex justify-between items-center p-8 border-b border-white/5">
+        <div class="flex justify-between items-center p-8 border-b border-slate-200">
             <div class="flex items-center gap-2">
                 <span id="modal-category-icon" class="material-symbols-outlined text-primary text-2xl">rocket_launch</span>
                 <span id="modal-category" class="font-label-sm text-text-secondary uppercase tracking-wider">Getting Started</span>
@@ -381,13 +412,13 @@
             </div>
         </div>
         <!-- Footer -->
-        <div class="p-6 border-t border-white/5 bg-surface-container-lowest/50 text-center">
+        <div class="p-6 border-t border-slate-200 bg-surface-container-lowest/50 text-center">
             <p class="text-xs text-text-secondary">Was this article helpful? <button class="text-primary hover:underline ml-2 cursor-pointer">Yes</button> · <button class="text-primary hover:underline ml-1 cursor-pointer">No</button></p>
         </div>
     </div>
 </div>
 
-<script type="module" src="js/tilt.js"></script>
+<script type="module" src="/js/tilt.js"></script>
 <script>
         // Article Database
         const articleDb = {

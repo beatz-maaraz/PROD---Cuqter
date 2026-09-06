@@ -4,73 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuqter Web Client - Secure & Private Chat</title>
-    <link rel="icon" type="image/png" href="File/icon/white with black.png" />
+    <link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <!-- Google Fonts & Material Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-    
-    <script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        primary: '#7C3AED',
-                        'primary-dark': '#6D28D9',
-                        secondary: '#0D9488',
-                        surface: '#141219',
-                        'surface-container': '#1C1924',
-                        'surface-elevated': '#252131',
-                        'text-primary': '#F3F1F6',
-                        'text-secondary': '#A9A4B8'
+                    "colors": {
+                        "primary": "#0f4c81",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#d3e3fd",
+                        "on-primary-container": "#041e49",
+                        "secondary": "#475569",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#f1f5f9",
+                        "on-secondary-container": "#0f172a",
+                        "background": "#f8fafc",
+                        "on-background": "#0f172a",
+                        "surface": "#ffffff",
+                        "on-surface": "#0f172a",
+                        "surface-variant": "#f1f5f9",
+                        "on-surface-variant": "#475569",
+                        "text-primary": "#0f172a",
+                        "text-secondary": "#475569",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f8fafc",
+                        "surface-container": "#f1f5f9",
+                        "surface-container-high": "#e2e8f0",
+                        "surface-container-highest": "#cbd5e1"
                     },
-                    fontFamily: {
-                        body: ['"Hanken Grotesk"', 'sans-serif'],
-                        display: ['"Hanken Grotesk"', 'sans-serif']
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md-mobile": ["Inter"]
                     }
                 }
             }
         }
     </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
 
-    <style>
-        body {
-            font-family: 'Hanken Grotesk', sans-serif;
-            background-color: #141219;
-            color: #F3F1F6;
+        /* Extreme Glossy 3D Cards */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(241,245,249,0.8) 100%);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-top: 2px solid rgba(255,255,255,1);
+            border-left: 2px solid rgba(255,255,255,1);
+            box-shadow: 
+                10px 15px 25px rgba(15, 23, 42, 0.1), 
+                -10px -10px 20px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(255,255,255,0.8),
+                inset -2px -2px 5px rgba(0,0,0,0.03);
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
         }
-        /* Custom scrollbar for glass panel lists */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
+        
+        /* Glossy glare effect for cards */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
         }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
+        .bento-card:hover::before {
+            left: 200%;
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 99px;
+        
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: rgba(124, 58, 237, 0.3);
+        
+        .bento-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                15px 25px 35px rgba(15, 23, 42, 0.15), 
+                -15px -15px 25px rgba(255, 255, 255, 1),
+                inset 2px 2px 5px rgba(255,255,255,0.9);
+            border-color: #ffffff;
         }
-        /* Pulse glow animation */
-        @keyframes pulse-slow {
-            0%, 100% {
-                transform: scale(1) translate(0px, 0px);
-                opacity: 0.25;
-            }
-            50% {
-                transform: scale(1.1) translate(20px, -20px);
-                opacity: 0.4;
-            }
+
+        /* Glossy 3D Buttons */
+        .bg-primary {
+            background: linear-gradient(180deg, #1e6bb8 0%, #0f4c81 100%);
+            border: none;
+            border-bottom: 4px solid #082d4f;
+            border-top: 1px solid #4a98e8;
+            box-shadow: 
+                0 6px 12px rgba(15, 76, 129, 0.3),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .animate-pulse-slow {
-            animation: pulse-slow 12s infinite ease-in-out;
+        .bg-primary:hover {
+            background: linear-gradient(180deg, #247dd4 0%, #115794 100%);
+            box-shadow: 
+                0 8px 16px rgba(15, 76, 129, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.5);
         }
-        .animate-pulse-slow-reverse {
-            animation: pulse-slow 16s infinite ease-in-out reverse;
+        .bg-primary:active {
+            transform: translateY(4px) !important;
+            border-bottom: 0px solid #082d4f;
+            box-shadow: 
+                0 2px 4px rgba(15, 76, 129, 0.3),
+                inset 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 4px;
         }
+        
+        .border-primary {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border: 2px solid #0f4c81;
+            border-bottom: 4px solid #0f4c81;
+            box-shadow: 
+                0 4px 8px rgba(15, 23, 42, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 1);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .border-primary:active {
+            transform: translateY(2px) !important;
+            border-bottom: 2px solid #0f4c81;
+            box-shadow: 
+                0 2px 4px rgba(15, 23, 42, 0.1),
+                inset 0 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2px;
+        }
+        
     </style>
 </head>
 <body class="min-h-screen overflow-hidden flex flex-col justify-center items-center relative p-0 sm:p-6 md:p-12 selection:bg-primary/30 selection:text-primary">
@@ -83,9 +166,9 @@
     <div class="w-full max-w-6xl h-screen sm:h-[85vh] bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-none sm:rounded-3xl shadow-2xl flex flex-row overflow-hidden relative glass-panel">
         
         <!-- SIDEBAR PANEL (Left Side) -->
-        <div id="sidebar-panel" class="w-full md:w-[350px] border-r border-white/5 flex flex-col flex-shrink-0 bg-surface/30 backdrop-blur-lg z-10 transition-all duration-300">
+        <div id="sidebar-panel" class="w-full md:w-[350px] border-r border-slate-200 flex flex-col flex-shrink-0 bg-surface/30 backdrop-blur-lg z-10 transition-all duration-300">
             <!-- Sidebar Header -->
-            <div class="p-4 flex items-center justify-between border-b border-white/5">
+            <div class="p-4 flex items-center justify-between border-b border-slate-200">
                 <div class="flex items-center gap-3">
                     <a href="index.html" class="flex items-center gap-1 text-text-secondary hover:text-primary transition-colors active:scale-95" title="Back to landing page">
                         <span class="material-symbols-outlined text-2xl">arrow_back</span>
@@ -126,7 +209,7 @@
         <!-- CHAT WINDOW (Right Side) -->
         <div id="chat-panel" class="hidden md:flex flex-1 flex-col bg-surface/10 backdrop-blur-md z-10 transition-all duration-300">
             <!-- Active Chat Header -->
-            <div class="p-4 border-b border-white/5 flex items-center justify-between bg-surface/30">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-surface/30">
                 <div class="flex items-center gap-3">
                     <!-- Mobile Back button to list -->
                     <button id="mobile-back-btn" class="md:hidden p-2 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95">
@@ -165,7 +248,7 @@
 
             <!-- Typing Indicator (appears above input) -->
             <div id="typing-container" class="px-6 py-2 hidden">
-                <div class="flex items-center gap-2 bg-white/[0.04] border border-white/5 rounded-full px-4 py-2 w-fit">
+                <div class="flex items-center gap-2 bg-white/[0.04] border border-slate-200 rounded-full px-4 py-2 w-fit">
                     <span id="typing-label" class="text-text-secondary text-xs">Alex is typing</span>
                     <div class="flex gap-0.5 items-center">
                         <span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0s"></span>
@@ -176,7 +259,7 @@
             </div>
 
             <!-- Message Send Input bar -->
-            <div class="p-4 border-t border-white/5 bg-surface/30 flex items-center gap-3">
+            <div class="p-4 border-t border-slate-200 bg-surface/30 flex items-center gap-3">
                 <button class="p-2.5 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95" title="Attach file">
                     <span class="material-symbols-outlined text-xl">attach_file</span>
                 </button>
@@ -198,7 +281,7 @@
             </div>
             <h3 class="font-display font-bold text-2xl mb-2 text-text-primary">Welcome to Cuqter Web</h3>
             <p class="text-text-secondary max-w-sm text-sm mb-6">Select a conversation from the sidebar list to start exchanging secure end-to-end encrypted messages.</p>
-            <div class="flex items-center gap-2 text-xs text-text-secondary bg-white/5 border border-white/5 px-4 py-2 rounded-full">
+            <div class="flex items-center gap-2 text-xs text-text-secondary bg-white/5 border border-slate-200 px-4 py-2 rounded-full">
                 <span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
                 <span>Signal Protocol Encryption Activated</span>
             </div>
@@ -366,7 +449,7 @@
                 if (contact.status === 'away') statusColor = 'bg-amber-500';
 
                 const contactEl = document.createElement('button');
-                contactEl.className = `w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all text-left group active:scale-[0.98] ${isSelected ? 'bg-white/10 border border-white/5' : 'border border-transparent'}`;
+                contactEl.className = `w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all text-left group active:scale-[0.98] ${isSelected ? 'bg-white/10 border border-slate-200' : 'border border-transparent'}`;
                 
                 contactEl.innerHTML = `
                     <div class="relative flex-shrink-0">
@@ -565,6 +648,6 @@
         // Fire application
         document.addEventListener('DOMContentLoaded', init);
     </script>
-    <script type="module" src="js/tilt.js"></script>
+    <script type="module" src="/js/tilt.js"></script>
 </body>
 </html>
