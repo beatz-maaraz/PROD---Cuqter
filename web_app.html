@@ -1,653 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cuqter Web Client - Secure & Private Chat</title>
-    <link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <!-- Google Fonts & Material Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            theme: {
-                extend: {
-                    "colors": {
-                        "primary": "#0f4c81",
-                        "on-primary": "#ffffff",
-                        "primary-container": "#d3e3fd",
-                        "on-primary-container": "#041e49",
-                        "secondary": "#475569",
-                        "on-secondary": "#ffffff",
-                        "secondary-container": "#f1f5f9",
-                        "on-secondary-container": "#0f172a",
-                        "background": "#f8fafc",
-                        "on-background": "#0f172a",
-                        "surface": "#ffffff",
-                        "on-surface": "#0f172a",
-                        "surface-variant": "#f1f5f9",
-                        "on-surface-variant": "#475569",
-                        "text-primary": "#0f172a",
-                        "text-secondary": "#475569",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container-low": "#f8fafc",
-                        "surface-container": "#f1f5f9",
-                        "surface-container-high": "#e2e8f0",
-                        "surface-container-highest": "#cbd5e1"
-                    },
-                    "fontFamily": {
-                        "body-md": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "title-lg": ["Inter"],
-                        "display-lg": ["Inter"],
-                        "headline-md-mobile": ["Inter"]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
-        }
-        
-        .float-anim {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        /* Extreme Glossy 3D Cards */
-        .glass-panel {
-            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(241,245,249,0.8) 100%);
-            border: 1px solid rgba(255,255,255,0.4);
-            border-top: 2px solid rgba(255,255,255,1);
-            border-left: 2px solid rgba(255,255,255,1);
-            box-shadow: 
-                10px 15px 25px rgba(15, 23, 42, 0.1), 
-                -10px -10px 20px rgba(255, 255, 255, 0.9),
-                inset 2px 2px 5px rgba(255,255,255,0.8),
-                inset -2px -2px 5px rgba(0,0,0,0.03);
-            border-radius: 32px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        /* Glossy glare effect for cards */
-        .glass-panel::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 50%; height: 100%;
-            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-25deg);
-            transition: all 0.7s ease;
-        }
-        .bento-card:hover::before {
-            left: 200%;
-        }
-        
-        .bento-card {
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            transform-style: preserve-3d;
-        }
-        
-        .bento-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 
-                15px 25px 35px rgba(15, 23, 42, 0.15), 
-                -15px -15px 25px rgba(255, 255, 255, 1),
-                inset 2px 2px 5px rgba(255,255,255,0.9);
-            border-color: #ffffff;
-        }
-
-        /* Glossy 3D Buttons */
-        .bg-primary {
-            background: linear-gradient(180deg, #1e6bb8 0%, #0f4c81 100%);
-            border: none;
-            border-bottom: 4px solid #082d4f;
-            border-top: 1px solid #4a98e8;
-            box-shadow: 
-                0 6px 12px rgba(15, 76, 129, 0.3),
-                inset 0 2px 4px rgba(255, 255, 255, 0.4);
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .bg-primary:hover {
-            background: linear-gradient(180deg, #247dd4 0%, #115794 100%);
-            box-shadow: 
-                0 8px 16px rgba(15, 76, 129, 0.4),
-                inset 0 2px 5px rgba(255, 255, 255, 0.5);
-        }
-        .bg-primary:active {
-            transform: translateY(4px) !important;
-            border-bottom: 0px solid #082d4f;
-            box-shadow: 
-                0 2px 4px rgba(15, 76, 129, 0.3),
-                inset 0 4px 8px rgba(0, 0, 0, 0.2);
-            margin-bottom: 4px;
-        }
-        
-        .border-primary {
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-            border: 2px solid #0f4c81;
-            border-bottom: 4px solid #0f4c81;
-            box-shadow: 
-                0 4px 8px rgba(15, 23, 42, 0.1),
-                inset 0 2px 4px rgba(255, 255, 255, 1);
-            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .border-primary:active {
-            transform: translateY(2px) !important;
-            border-bottom: 2px solid #0f4c81;
-            box-shadow: 
-                0 2px 4px rgba(15, 23, 42, 0.1),
-                inset 0 3px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2px;
-        }
-        
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuqter Web Client — Private OLED Messaging</title>
+  <meta name="description" content="Launch the responsive Cuqter Web Client for private dark-mode messaging, status updates, calls, security controls, and in-chat AI visuals." />
+  <link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
 </head>
-<body class="min-h-screen overflow-hidden flex flex-col justify-center items-center relative p-0 sm:p-6 md:p-12 selection:bg-primary/30 selection:text-primary">
-
-    <!-- Ambient glowing backgrounds -->
-    <div class="absolute w-[400px] h-[400px] rounded-full bg-primary/20 blur-[120px] top-[-100px] left-[-100px] animate-pulse-slow pointer-events-none"></div>
-    <div class="absolute w-[500px] h-[500px] rounded-full bg-secondary/15 blur-[150px] bottom-[-150px] right-[-100px] animate-pulse-slow-reverse pointer-events-none"></div>
-
-    <!-- Main App Container -->
-    <div class="w-full max-w-6xl h-screen sm:h-[85vh] bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-none sm:rounded-3xl shadow-2xl flex flex-row overflow-hidden relative glass-panel">
-        
-        <!-- SIDEBAR PANEL (Left Side) -->
-        <div id="sidebar-panel" class="w-full md:w-[350px] border-r border-slate-200 flex flex-col flex-shrink-0 bg-surface/30 backdrop-blur-lg z-10 transition-all duration-300">
-            <!-- Sidebar Header -->
-            <div class="p-4 flex items-center justify-between border-b border-slate-200">
-                <div class="flex items-center gap-3">
-                    <a href="index.html" class="flex items-center gap-1 text-text-secondary hover:text-primary transition-colors active:scale-95" title="Back to landing page">
-                        <span class="material-symbols-outlined text-2xl">arrow_back</span>
-                    </a>
-                    <div class="relative">
-                        <div class="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center font-bold text-primary">
-                            ME
-                        </div>
-                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border border-surface rounded-full"></span>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-text-primary text-sm leading-none">You (Client)</h4>
-                        <span class="text-text-secondary text-xs">Online</span>
-                    </div>
-                </div>
-                
-                <div class="flex items-center gap-1">
-                    <button class="p-2 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95" title="Settings">
-                        <span class="material-symbols-outlined text-xl">settings</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Search Contact input -->
-            <div class="p-4">
-                <div class="relative">
-                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary/60 text-lg">search</span>
-                    <input id="contact-search" type="text" placeholder="Search chats..." class="w-full bg-white/5 border border-white/10 rounded-full py-2.5 pl-10 pr-4 text-sm text-text-primary focus:outline-none focus:border-primary/50 placeholder:text-text-secondary/40 focus:ring-0 transition-colors">
-                </div>
-            </div>
-
-            <!-- Chats List (Scrollable) -->
-            <div id="contacts-list" class="flex-grow overflow-y-auto custom-scrollbar p-2 space-y-1">
-                <!-- Javascript will load the contact list items dynamically -->
-            </div>
-        </div>
-
-        <!-- CHAT WINDOW (Right Side) -->
-        <div id="chat-panel" class="hidden md:flex flex-1 flex-col bg-surface/10 backdrop-blur-md z-10 transition-all duration-300">
-            <!-- Active Chat Header -->
-            <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-surface/30">
-                <div class="flex items-center gap-3">
-                    <!-- Mobile Back button to list -->
-                    <button id="mobile-back-btn" class="md:hidden p-2 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95">
-                        <span class="material-symbols-outlined text-2xl">arrow_back</span>
-                    </button>
-                    
-                    <div class="relative">
-                        <div id="active-avatar" class="w-10 h-10 rounded-full overflow-hidden border border-white/10 flex items-center justify-center font-bold">
-                            <!-- Selected Avatar -->
-                        </div>
-                        <span id="active-status-dot" class="absolute bottom-0 right-0 w-2.5 h-2.5 border border-surface rounded-full"></span>
-                    </div>
-                    <div>
-                        <h4 id="active-name" class="font-bold text-text-primary text-sm leading-none"><!-- Selected Name --></h4>
-                        <span id="active-status-text" class="text-text-secondary text-xs"><!-- Selected Status --></span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button class="p-2 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95" title="Voice Call">
-                        <span class="material-symbols-outlined text-xl">call</span>
-                    </button>
-                    <button class="p-2 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95" title="Video Call">
-                        <span class="material-symbols-outlined text-xl">videocam</span>
-                    </button>
-                    <button class="p-2 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95" title="More Info">
-                        <span class="material-symbols-outlined text-xl">info</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Messages Window Feed -->
-            <div id="messages-container" class="flex-grow overflow-y-auto custom-scrollbar p-6 space-y-4 flex flex-col">
-                <!-- Javascript will load the messages history feed here dynamically -->
-            </div>
-
-            <!-- Typing Indicator (appears above input) -->
-            <div id="typing-container" class="px-6 py-2 hidden">
-                <div class="flex items-center gap-2 bg-white/[0.04] border border-slate-200 rounded-full px-4 py-2 w-fit">
-                    <span id="typing-label" class="text-text-secondary text-xs">Alex is typing</span>
-                    <div class="flex gap-0.5 items-center">
-                        <span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0s"></span>
-                        <span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
-                        <span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Message Send Input bar -->
-            <div class="p-4 border-t border-slate-200 bg-surface/30 flex items-center gap-3">
-                <button class="p-2.5 text-text-secondary hover:text-primary transition-colors rounded-full hover:bg-white/5 active:scale-95" title="Attach file">
-                    <span class="material-symbols-outlined text-xl">attach_file</span>
-                </button>
-                
-                <form id="message-form" class="flex-grow flex items-center gap-3">
-                    <input id="message-input" autocomplete="off" type="text" placeholder="Type a secure message..." class="flex-grow bg-white/5 border border-white/10 rounded-full py-2.5 px-6 text-sm text-text-primary focus:outline-none focus:border-primary/50 focus:ring-0 placeholder:text-text-secondary/40 transition-colors">
-                    
-                    <button type="submit" class="w-10 h-10 rounded-full bg-primary hover:bg-primary-dark text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all flex-shrink-0 cursor-pointer">
-                        <span class="material-symbols-outlined text-lg">send</span>
-                    </button>
-                </form>
-            </div>
-        </div>
-
-        <!-- NO CHAT SELECTED PLACEHOLDER (Right Side) -->
-        <div id="placeholder-panel" class="hidden md:flex flex-1 flex-col items-center justify-center text-center p-8 bg-surface/10 backdrop-blur-md">
-            <div class="w-24 h-24 rounded-3xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
-                <span class="material-symbols-outlined text-5xl text-primary">chat_bubble</span>
-            </div>
-            <h3 class="font-display font-bold text-2xl mb-2 text-text-primary">Welcome to Cuqter Web</h3>
-            <p class="text-text-secondary max-w-sm text-sm mb-6">Select a conversation from the sidebar list to start exchanging secure end-to-end encrypted messages.</p>
-            <div class="flex items-center gap-2 text-xs text-text-secondary bg-white/5 border border-slate-200 px-4 py-2 rounded-full">
-                <span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
-                <span>Signal Protocol Encryption Activated</span>
-            </div>
-        </div>
-
+<body class="webapp-body">
+  <header class="webapp-topbar">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a href="index.html" class="brand-link" title="Back to Cuqter home">
+        <span class="brand-logo-wrap" style="width:30px; height:30px;">
+          <img src="File/icon/white%20with%20black.png" alt="Cuqter emblem" />
+        </span>
+        <span>Cuqter Web</span>
+      </a>
+      <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">v1.5.119</span>
     </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <a href="privacy.html" class="btn btn-ghost desktop-only" style="padding:7px 14px; font-size:0.82rem;">Security</a>
+      <a href="help_center.html" class="btn btn-ghost desktop-only" style="padding:7px 14px; font-size:0.82rem;">Help</a>
+      <a href="index.html" class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;">Home</a>
+    </div>
+  </header>
 
-    <!-- Script to handle all interface logic -->
-    <script>
-        // Database of chats
-        const contactsData = [
-            {
-                id: 'alex',
-                name: 'Alex Rivera',
-                status: 'online',
-                role: 'Product Designer',
-                avatarBg: 'bg-primary/20 text-primary border-primary/30',
-                initials: 'AR',
-                unread: 0,
-                history: [
-                    { sender: 'them', text: 'Hey there! Have you had a chance to look at the Cuqter UI concepts?', time: '10:15 AM' },
-                    { sender: 'me', text: 'Yes, I love the glassmorphic direction. Looks really modern.', time: '10:17 AM' },
-                    { sender: 'them', text: 'Awesome! I\'ve updated the spacing on the chat bubbles to use the 16px/4px asymmetric style.', time: '10:18 AM' },
-                    { sender: 'them', text: 'Let me know when you\'re ready to test.', time: '10:19 AM' }
-                ],
-                replies: [
-                    "That sounds like a great plan! I'll update the bento grid highlights to match.",
-                    "Indeed! Security and speed are the pillars of the new client.",
-                    "I'll sync with Sarah to see if we can get those features in the beta build.",
-                    "Perfect! Feel free to ask any other questions about the style."
-                ]
-            },
-            {
-                id: 'sarah',
-                name: 'Sarah Chen',
-                status: 'away',
-                role: 'Lead Engineer',
-                avatarBg: 'bg-secondary/20 text-secondary border-secondary/30',
-                initials: 'SC',
-                unread: 1,
-                history: [
-                    { sender: 'them', text: 'Hey, the Signal protocol implementation is ready for auditing.', time: 'Yesterday' },
-                    { sender: 'me', text: 'Great job Sarah. Did you verify the double-ratchet mechanism?', time: 'Yesterday' },
-                    { sender: 'them', text: 'Yes, fully tested. Encryption keys are rotating properly on every session. The module is fully integrated now!', time: 'Yesterday' }
-                ],
-                replies: [
-                    "Yes, the throughput benchmarks look solid. No performance hits.",
-                    "I've checked the memory footprint as well, everything is optimized.",
-                    "Let's plan a code review session for tomorrow morning.",
-                    "Always happy to secure the network!"
-                ]
-            },
-            {
-                id: 'marcus',
-                name: 'Marcus Vance',
-                status: 'online',
-                role: 'QA Lead',
-                avatarBg: 'bg-amber-500/20 text-amber-500 border-amber-500/30',
-                initials: 'MV',
-                unread: 0,
-                history: [
-                    { sender: 'them', text: 'Running the regression suite on the Windows desktop client.', time: '2h ago' },
-                    { sender: 'them', text: 'Looking very stable. Found 0 critical issues in the latest release candidate.', time: '1h ago' },
-                    { sender: 'me', text: 'Awesome, thanks Marcus!', time: '45m ago' }
-                ],
-                replies: [
-                    "No problem, just doing my job! Let's get this release out.",
-                    "I will initiate the macOS verification tests next.",
-                    "Everything looks green. We are ready for staging deployment."
-                ]
-            },
-            {
-                id: 'elena',
-                name: 'Elena Rostova',
-                status: 'offline',
-                role: 'Marketing',
-                avatarBg: 'bg-rose-500/20 text-rose-500 border-rose-500/30',
-                initials: 'ER',
-                unread: 2,
-                history: [
-                    { sender: 'them', text: 'Hi! I wanted to check if the new screenshots are ready for the features page.', time: 'Jan 30' },
-                    { sender: 'me', text: 'Almost ready, just polishing the 3D cards.', time: 'Jan 30' },
-                    { sender: 'them', text: 'Perfect. The new landing page illustrations are looking fantastic!', time: 'Jan 31' }
-                ],
-                replies: [
-                    "Let's coordinate on the launch campaign date next week.",
-                    "We should feature the privacy-first focus heavily in the main copies.",
-                    "I will assemble the product press kit."
-                ]
-            }
-        ];
+  <div class="webapp-layout" id="webappLayout">
+    <!-- Left Rail (Desktop) / Bottom Bar (Mobile) -->
+    <nav class="webapp-rail" aria-label="Cuqter Web navigation">
+      <button type="button" class="rail-btn active" data-rail="chats" title="Chats" aria-label="Chats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button type="button" class="rail-btn" data-rail="status" title="Status" aria-label="Status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button type="button" class="rail-btn" data-rail="calls" title="Calls" aria-label="Calls">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.36 1.6.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.21.34 2 .58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </button>
+      <button type="button" class="rail-btn" data-rail="profile" title="Profile &amp; Security" aria-label="Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+    </nav>
 
-        let activeContactId = null;
-        let replyCounters = {};
+    <!-- Sidebar -->
+    <aside class="webapp-sidebar">
+      <!-- Chats Panel -->
+      <div class="webapp-panel active" id="panel-chats">
+        <div class="desktop-sidebar-head">
+          <span>Chats</span>
+          <span class="mono" style="font-size:0.72rem; color:var(--accent-emerald);">Online</span>
+        </div>
+        <input type="text" class="desktop-search" id="waSearch" placeholder="Search users..." aria-label="Search conversations" />
+        <div class="desktop-chat-list" id="waChatList"></div>
+      </div>
 
-        // DOM elements
-        const contactsList = document.getElementById('contacts-list');
-        const contactSearchInput = document.getElementById('contact-search');
-        
-        const chatPanel = document.getElementById('chat-panel');
-        const placeholderPanel = document.getElementById('placeholder-panel');
-        const sidebarPanel = document.getElementById('sidebar-panel');
-        
-        const activeAvatar = document.getElementById('active-avatar');
-        const activeStatusDot = document.getElementById('active-status-dot');
-        const activeName = document.getElementById('active-name');
-        const activeStatusText = document.getElementById('active-status-text');
-        
-        const messagesContainer = document.getElementById('messages-container');
-        const messageForm = document.getElementById('message-form');
-        const messageInput = document.getElementById('message-input');
-        
-        const typingContainer = document.getElementById('typing-container');
-        const typingLabel = document.getElementById('typing-label');
-        
-        const mobileBackBtn = document.getElementById('mobile-back-btn');
+      <!-- Status Panel -->
+      <div class="webapp-panel" id="panel-status" style="padding:16px;">
+        <div style="font-family:var(--font-display); font-weight:700; font-size:1.1rem; margin-bottom:16px;">Status</div>
+        <div class="info-card" style="padding:16px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="d-avatar">+</div>
+            <div>
+              <strong style="font-size:0.9rem;">My Status</strong>
+              <p style="font-size:0.78rem; margin:0;">Tap to share a photo, video, or note</p>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:24px 8px;">No status updates yet from your contacts.</p>
+      </div>
 
-        // Initializer
-        function init() {
-            renderContactsList();
-            
-            // Event Listeners
-            contactSearchInput.addEventListener('input', (e) => {
-                renderContactsList(e.target.value);
-            });
+      <!-- Calls Panel -->
+      <div class="webapp-panel" id="panel-calls" style="padding:16px;">
+        <div style="font-family:var(--font-display); font-weight:700; font-size:1.1rem; margin-bottom:16px;">Recent Calls</div>
+        <div class="desktop-chat-list" style="padding:0;">
+          <div class="d-chat-row"><div class="d-avatar">KA</div><div class="d-chat-meta"><div class="d-chat-top"><span>kani</span><span class="d-chat-time">Yesterday</span></div><div class="d-chat-preview">Voice Call</div></div></div>
+          <div class="d-chat-row"><div class="d-avatar">LD</div><div class="d-chat-meta"><div class="d-chat-top"><span>LEO DAS</span><span class="d-chat-time">Yesterday</span></div><div class="d-chat-preview">Voice Call · 4m 12s</div></div></div>
+        </div>
+      </div>
 
-            messageForm.addEventListener('submit', handleSendMessage);
-            
-            mobileBackBtn.addEventListener('click', () => {
-                // Switch back to sidebar view on mobile
-                chatPanel.classList.add('hidden');
-                chatPanel.classList.remove('flex');
-                sidebarPanel.classList.remove('hidden');
-                sidebarPanel.classList.add('w-full');
-            });
-        }
+      <!-- Profile Panel -->
+      <div class="webapp-panel" id="panel-profile" style="padding:16px;">
+        <div style="font-family:var(--font-display); font-weight:700; font-size:1.1rem; margin-bottom:16px;">Profile &amp; Security</div>
+        <div class="info-card" style="padding:18px; text-align:center; align-items:center; margin-bottom:12px;">
+          <div class="d-avatar" style="width:56px; height:56px; font-size:1.1rem;">MS</div>
+          <strong style="font-size:1rem;">Mahendran S</strong>
+          <span class="mono" style="font-size:0.76rem; color:var(--text-muted);">@smahendran6317 · Private</span>
+        </div>
+        <div class="info-card" style="padding:16px; gap:8px;">
+          <strong style="font-size:0.88rem;">Security Score: 2 / 4</strong>
+          <p style="font-size:0.8rem; margin:0;">Email verified · Login Alerts active. Enable Two-Step PIN &amp; App Lock on mobile to reach 4/4.</p>
+          <a href="privacy.html" class="btn btn-ghost" style="margin-top:6px; font-size:0.8rem; padding:8px 14px;">Manage Privacy</a>
+        </div>
+      </div>
+    </aside>
 
-        // Render Contacts list on sidebar
-        function renderContactsList(filter = '') {
-            contactsList.innerHTML = '';
-            
-            const filtered = contactsData.filter(c => 
-                c.name.toLowerCase().includes(filter.toLowerCase()) || 
-                c.role.toLowerCase().includes(filter.toLowerCase())
-            );
+    <!-- Main Conversation Pane -->
+    <main class="webapp-main">
+      <div class="d-pane-header">
+        <div class="d-pane-user">
+          <button type="button" class="btn-icon mobile-back-chats" id="waBackBtn" aria-label="Back to chats">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="d-avatar" id="waAvatar">MS</div>
+          <div>
+            <div style="font-weight:600; font-size:0.95rem;" id="waName">Mahendran S</div>
+            <div class="d-pane-status" id="waStatus">Active 19h · Private Profile</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-icon" id="waCallBtn" title="Voice Call" aria-label="Start voice call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.36 1.6.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.21.34 2 .58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+          <button type="button" class="btn-icon" id="waAiTopBtn" title="Generate AI Visual" aria-label="Generate AI artwork">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          </button>
+        </div>
+      </div>
 
-            if (filtered.length === 0) {
-                contactsList.innerHTML = `
-                    <div class="text-center p-6 text-text-secondary/60 text-sm">
-                        No contacts found
-                    </div>
-                `;
-                return;
-            }
+      <div class="d-messages" id="waMessages"></div>
 
-            filtered.forEach(contact => {
-                const isSelected = contact.id === activeContactId;
-                const lastMsg = contact.history.length > 0 ? contact.history[contact.history.length - 1] : null;
-                const lastMsgText = lastMsg ? (lastMsg.sender === 'me' ? `You: ${lastMsg.text}` : lastMsg.text) : 'No messages';
-                const lastMsgTime = lastMsg ? lastMsg.time : '';
-                
-                // Status dot color
-                let statusColor = 'bg-gray-500';
-                if (contact.status === 'online') statusColor = 'bg-green-500';
-                if (contact.status === 'away') statusColor = 'bg-amber-500';
+      <form class="d-composer" id="waComposer">
+        <button type="button" class="btn-icon" id="waAiBtn" title="Insert AI Artwork" aria-label="Insert AI artwork">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        </button>
+        <input type="text" id="waInput" placeholder="Text a Message..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary" style="padding:10px 18px;">Send</button>
+      </form>
+    </main>
+  </div>
 
-                const contactEl = document.createElement('button');
-                contactEl.className = `w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all text-left group active:scale-[0.98] ${isSelected ? 'bg-white/10 border border-slate-200' : 'border border-transparent'}`;
-                
-                contactEl.innerHTML = `
-                    <div class="relative flex-shrink-0">
-                        <div class="w-11 h-11 rounded-full ${contact.avatarBg} flex items-center justify-center font-bold text-sm">
-                            ${contact.initials}
-                        </div>
-                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 ${statusColor} border border-surface rounded-full"></span>
-                    </div>
-                    <div class="flex-grow min-w-0">
-                        <div class="flex justify-between items-baseline mb-0.5">
-                            <h5 class="font-bold text-text-primary text-sm group-hover:text-primary transition-colors truncate">${contact.name}</h5>
-                            <span class="text-[10px] text-text-secondary/60">${lastMsgTime}</span>
-                        </div>
-                        <div class="flex justify-between items-center gap-2">
-                            <p class="text-xs text-text-secondary/80 truncate flex-grow">${lastMsgText}</p>
-                            ${contact.unread > 0 ? `<span class="bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">${contact.unread}</span>` : ''}
-                        </div>
-                    </div>
-                `;
+  <script>
+    const chats = [
+      {
+        id: 'mahendran', name: 'Mahendran S', initials: 'MS', status: 'Active 19h · Private Profile', time: 'Yesterday', preview: 'Hi',
+        messages: [
+          { dir: 'in', text: 'Hi', time: '10:01 AM' },
+          { dir: 'out', text: 'Welcome to Cuqter Web Client v1.5.119.', time: '10:02 AM ✓✓' }
+        ]
+      },
+      {
+        id: 'leo', name: 'LEO DAS', initials: 'LD', status: 'Encrypted voice ready', time: 'Yesterday', preview: 'Voice Call',
+        messages: [{ dir: 'in', text: 'Voice Call · 4m 12s', time: '08:15 PM' }]
+      },
+      {
+        id: 'kani', name: 'kani', initials: 'KA', status: 'Last seen recently', time: 'Yesterday', preview: 'Voice Call',
+        messages: [{ dir: 'in', text: 'Voice Call', time: '04:42 PM' }]
+      }
+    ];
 
-                contactEl.addEventListener('click', () => selectContact(contact.id));
-                contactsList.appendChild(contactEl);
-            });
-        }
+    let activeId = 'mahendran';
+    const layout = document.getElementById('webappLayout');
+    const listEl = document.getElementById('waChatList');
+    const msgEl = document.getElementById('waMessages');
 
-        // Select Contact and load chat window
-        function selectContact(id) {
-            activeContactId = id;
-            const contact = contactsData.find(c => c.id === id);
-            
-            // Clear unread
-            contact.unread = 0;
-            
-            // Render contacts list updates (clears badge)
-            renderContactsList(contactSearchInput.value);
+    function esc(s) {
+      return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    }
 
-            // Update details
-            activeName.textContent = contact.name;
-            activeStatusText.textContent = contact.status === 'online' ? 'Online' : (contact.status === 'away' ? 'Away' : 'Offline');
-            
-            activeAvatar.className = `w-10 h-10 rounded-full overflow-hidden border border-white/10 flex items-center justify-center font-bold text-sm ${contact.avatarBg}`;
-            activeAvatar.textContent = contact.initials;
-
-            // Status dot color
-            let statusColor = 'bg-gray-500';
-            if (contact.status === 'online') statusColor = 'bg-green-500';
-            if (contact.status === 'away') statusColor = 'bg-amber-500';
-            
-            activeStatusDot.className = `absolute bottom-0 right-0 w-2.5 h-2.5 ${statusColor} border border-surface rounded-full`;
-
-            // Toggle panels visible
-            placeholderPanel.classList.add('hidden');
-            chatPanel.classList.remove('hidden');
-            chatPanel.classList.add('flex');
-
-            // Responsive Mobile Switching
-            if (window.innerWidth < 768) {
-                sidebarPanel.classList.add('hidden');
-                sidebarPanel.classList.remove('w-full');
-            }
-
-            // Render history
-            renderChatHistory(contact);
-        }
-
-        // Render Active Chat Messages history
-        function renderChatHistory(contact) {
-            messagesContainer.innerHTML = '';
-            
-            contact.history.forEach(msg => {
-                const bubble = document.createElement('div');
-                const isMe = msg.sender === 'me';
-                
-                bubble.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'} max-w-[85%] ${isMe ? 'self-end' : 'self-start'}`;
-                
-                bubble.innerHTML = `
-                    <div class="p-3.5 text-sm ${isMe ? 'bg-primary/20 text-text-primary rounded-2xl rounded-tr-sm border border-primary/30' : 'bg-white/5 text-text-primary rounded-2xl rounded-tl-sm border border-white/10'} shadow-md leading-relaxed break-words">
-                        ${msg.text}
-                    </div>
-                    <div class="flex items-center gap-1 mt-1 text-[10px] text-text-secondary/50 px-1">
-                        <span>${msg.time}</span>
-                        ${isMe ? `<span class="material-symbols-outlined text-[13px] text-secondary">done_all</span>` : ''}
-                    </div>
-                `;
-
-                messagesContainer.appendChild(bubble);
-            });
-
-            // Scroll to bottom
-            scrollToBottom();
-        }
-
-        function scrollToBottom() {
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-        }
-
-        // Send Message logic
-        function handleSendMessage(e) {
-            e.preventDefault();
-            if (!activeContactId) return;
-
-            const text = messageInput.value.trim();
-            if (!text) return;
-
-            const contact = contactsData.find(c => c.id === activeContactId);
-            const now = new Date();
-            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            // 1. Add to history
-            const newMsg = { sender: 'me', text: text, time: timeString };
-            contact.history.push(newMsg);
-
-            // 2. Clear input
-            messageInput.value = '';
-            messageInput.focus();
-
-            // 3. Render update chat container
-            renderChatHistory(contact);
-            renderContactsList(contactSearchInput.value);
-
-            // 4. Trigger typing and auto reply simulation
-            simulateAutoReply(contact);
-        }
-
-        // Simulated contact reply with a typing indicator delay
-        function simulateAutoReply(contact) {
-            // Keep track of replies index
-            if (!replyCounters[contact.id]) {
-                replyCounters[contact.id] = 0;
-            }
-
-            const replyIndex = replyCounters[contact.id];
-            const repliesArray = contact.replies;
-            const replyText = repliesArray[replyIndex % repliesArray.length];
-            
-            // Advance counter
-            replyCounters[contact.id]++;
-
-            // Trigger typing indicator delay
-            setTimeout(() => {
-                // Confirm we are still on the same active chat
-                if (activeContactId === contact.id) {
-                    typingLabel.textContent = `${contact.name} is typing`;
-                    typingContainer.classList.remove('hidden');
-                    scrollToBottom();
-                }
-            }, 600);
-
-            // Output reply bubble
-            setTimeout(() => {
-                // Add reply to history database
-                const now = new Date();
-                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                contact.history.push({ sender: 'them', text: replyText, time: timeString });
-
-                if (activeContactId === contact.id) {
-                    typingContainer.classList.add('hidden');
-                    renderChatHistory(contact);
-                } else {
-                    // Increment unread count if switched away
-                    contact.unread++;
-                }
-                
-                renderContactsList(contactSearchInput.value);
-            }, 2000);
-        }
-
-        // Handle screen resizing for responsive switching
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 768) {
-                sidebarPanel.classList.remove('hidden', 'w-full');
-                if (activeContactId) {
-                    chatPanel.classList.remove('hidden');
-                    chatPanel.classList.add('flex');
-                    placeholderPanel.classList.add('hidden');
-                } else {
-                    chatPanel.classList.add('hidden');
-                    placeholderPanel.classList.remove('hidden');
-                    placeholderPanel.classList.add('flex');
-                }
-            } else {
-                if (activeContactId) {
-                    sidebarPanel.classList.add('hidden');
-                    chatPanel.classList.remove('hidden');
-                    chatPanel.classList.add('flex');
-                    placeholderPanel.classList.add('hidden');
-                } else {
-                    sidebarPanel.classList.remove('hidden');
-                    sidebarPanel.classList.add('w-full');
-                    chatPanel.classList.add('hidden');
-                    placeholderPanel.classList.add('hidden');
-                }
-            }
+    function renderList(filter = '') {
+      const q = filter.trim().toLowerCase();
+      listEl.innerHTML = '';
+      chats.filter(c => c.name.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q)).forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `d-chat-row${c.id === activeId ? ' active' : ''}`;
+        btn.innerHTML = `<div class="d-avatar">${c.initials}</div><div class="d-chat-meta"><div class="d-chat-top"><span>${c.name}</span><span class="d-chat-time">${c.time}</span></div><div class="d-chat-preview">${esc(c.preview)}</div></div>`;
+        btn.addEventListener('click', () => {
+          activeId = c.id;
+          layout.classList.add('chat-open');
+          renderList(document.getElementById('waSearch').value);
+          renderChat();
         });
+        listEl.appendChild(btn);
+      });
+    }
 
-        // Fire application
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
-    <script type="module" src="/js/tilt.js"></script>
+    function renderChat() {
+      const c = chats.find(x => x.id === activeId) || chats[0];
+      document.getElementById('waAvatar').textContent = c.initials;
+      document.getElementById('waName').textContent = c.name;
+      document.getElementById('waStatus').textContent = c.status;
+      msgEl.innerHTML = '<span class="msg-day-pill">Yesterday</span>';
+      c.messages.forEach(m => {
+        const div = document.createElement('div');
+        div.className = `msg-bubble ${m.dir === 'out' ? 'msg-out' : 'msg-in'}`;
+        div.innerHTML = m.image
+          ? `<img src="${m.image}" alt="AI Artwork" style="border-radius:12px; margin-bottom:8px; max-height:190px; width:100%; object-fit:cover;" /><div>${esc(m.text)}</div><span class="msg-time">${m.time}</span>`
+          : `${esc(m.text)}<span class="msg-time">${m.time}</span>`;
+        msgEl.appendChild(div);
+      });
+      msgEl.scrollTop = msgEl.scrollHeight;
+    }
+
+    function insertAiCard() {
+      const c = chats.find(x => x.id === activeId);
+      c.messages.push({ dir: 'out', image: 'File/assets/ai_art_engine.jpg', text: 'Generated via Cuqter AI Studio ✨', time: 'Now ✓✓' });
+      c.preview = 'AI Artwork sent';
+      c.time = 'Now';
+      renderList(document.getElementById('waSearch').value);
+      renderChat();
+    }
+
+    document.getElementById('waSearch').addEventListener('input', e => renderList(e.target.value));
+    document.getElementById('waBackBtn').addEventListener('click', () => layout.classList.remove('chat-open'));
+    document.getElementById('waAiBtn').addEventListener('click', insertAiCard);
+    document.getElementById('waAiTopBtn').addEventListener('click', insertAiCard);
+    document.getElementById('waCallBtn').addEventListener('click', () => {
+      const p = document.createElement('span');
+      p.className = 'msg-day-pill';
+      p.textContent = 'Encrypted voice call ready on Cuqter mobile & desktop.';
+      msgEl.appendChild(p);
+      msgEl.scrollTop = msgEl.scrollHeight;
+    });
+
+    document.getElementById('waComposer').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('waInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const c = chats.find(x => x.id === activeId);
+      c.messages.push({ dir: 'out', text: val, time: 'Now ✓✓' });
+      c.preview = val;
+      c.time = 'Now';
+      input.value = '';
+      renderList(document.getElementById('waSearch').value);
+      renderChat();
+    });
+
+    document.querySelectorAll('.rail-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.webapp-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${btn.dataset.rail}`));
+        layout.classList.remove('chat-open');
+      });
+    });
+
+    renderList();
+    renderChat();
+  </script>
 </body>
 </html>

@@ -1,465 +1,209 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Features - Cuqter</title>
-<link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            theme: {
-                extend: {
-                    "colors": {
-                        "primary": "#0f4c81",
-                        "on-primary": "#ffffff",
-                        "primary-container": "#d3e3fd",
-                        "on-primary-container": "#041e49",
-                        "secondary": "#475569",
-                        "on-secondary": "#ffffff",
-                        "secondary-container": "#f1f5f9",
-                        "on-secondary-container": "#0f172a",
-                        "background": "#f8fafc",
-                        "on-background": "#0f172a",
-                        "surface": "#ffffff",
-                        "on-surface": "#0f172a",
-                        "surface-variant": "#f1f5f9",
-                        "on-surface-variant": "#475569",
-                        "text-primary": "#0f172a",
-                        "text-secondary": "#475569",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container-low": "#f8fafc",
-                        "surface-container": "#f1f5f9",
-                        "surface-container-high": "#e2e8f0",
-                        "surface-container-highest": "#cbd5e1"
-                    },
-                    "fontFamily": {
-                        "body-md": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "title-lg": ["Inter"],
-                        "display-lg": ["Inter"],
-                        "headline-md-mobile": ["Inter"]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
-        }
-        
-        .float-anim {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        /* Extreme Glossy 3D Cards */
-        .glass-panel {
-            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(241,245,249,0.8) 100%);
-            border: 1px solid rgba(255,255,255,0.4);
-            border-top: 2px solid rgba(255,255,255,1);
-            border-left: 2px solid rgba(255,255,255,1);
-            box-shadow: 
-                10px 15px 25px rgba(15, 23, 42, 0.1), 
-                -10px -10px 20px rgba(255, 255, 255, 0.9),
-                inset 2px 2px 5px rgba(255,255,255,0.8),
-                inset -2px -2px 5px rgba(0,0,0,0.03);
-            border-radius: 32px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        /* Glossy glare effect for cards */
-        .glass-panel::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 50%; height: 100%;
-            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-25deg);
-            transition: all 0.7s ease;
-        }
-        .bento-card:hover::before {
-            left: 200%;
-        }
-        
-        .bento-card {
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            transform-style: preserve-3d;
-        }
-        
-        .bento-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 
-                15px 25px 35px rgba(15, 23, 42, 0.15), 
-                -15px -15px 25px rgba(255, 255, 255, 1),
-                inset 2px 2px 5px rgba(255,255,255,0.9);
-            border-color: #ffffff;
-        }
-
-        /* Glossy 3D Buttons */
-        .bg-primary {
-            background: linear-gradient(180deg, #1e6bb8 0%, #0f4c81 100%);
-            border: none;
-            border-bottom: 4px solid #082d4f;
-            border-top: 1px solid #4a98e8;
-            box-shadow: 
-                0 6px 12px rgba(15, 76, 129, 0.3),
-                inset 0 2px 4px rgba(255, 255, 255, 0.4);
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .bg-primary:hover {
-            background: linear-gradient(180deg, #247dd4 0%, #115794 100%);
-            box-shadow: 
-                0 8px 16px rgba(15, 76, 129, 0.4),
-                inset 0 2px 5px rgba(255, 255, 255, 0.5);
-        }
-        .bg-primary:active {
-            transform: translateY(4px) !important;
-            border-bottom: 0px solid #082d4f;
-            box-shadow: 
-                0 2px 4px rgba(15, 76, 129, 0.3),
-                inset 0 4px 8px rgba(0, 0, 0, 0.2);
-            margin-bottom: 4px;
-        }
-        
-        .border-primary {
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-            border: 2px solid #0f4c81;
-            border-bottom: 4px solid #0f4c81;
-            box-shadow: 
-                0 4px 8px rgba(15, 23, 42, 0.1),
-                inset 0 2px 4px rgba(255, 255, 255, 1);
-            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .border-primary:active {
-            transform: translateY(2px) !important;
-            border-bottom: 2px solid #0f4c81;
-            box-shadow: 
-                0 2px 4px rgba(15, 23, 42, 0.1),
-                inset 0 3px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2px;
-        }
-        
-    </style>
-
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — Cuqter Messenger</title>
+  <meta name="description" content="Explore Cuqter v1.5.119 features: Cozy OLED Interface, Secure Delivery, Private Profile controls, Status Updates, Voice & Video Calls, and built-in AI Image Generator." />
+  <link rel="icon" type="image/png" href="File/icon/white%20with%20black.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
 </head>
-<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
-<!-- TopNavBar from COMPONENTS_3 -->
-<nav class="fixed top-0 w-full z-50 bg-surface/80  backdrop-blur-xl border-b border-slate-200">
-<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
-<a href="index.html" class="font-display-lg text-display-lg font-bold text-primary tracking-tighter hover:opacity-90 transition-opacity">Cuqter</a>
-<div class="hidden md:flex gap-8 items-center">
-<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md" href="features.html">Features</a>
-<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="privacy.html">Privacy</a>
-<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="help_center.html">Help Center</a>
-<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="#">Blog</a>
-</div>
-<div class="flex items-center gap-4">
-<a href="web_app.html" class="hidden md:inline-block border border-primary text-primary font-bold px-6 py-2 rounded-full hover:bg-primary/10 active:scale-95 transition-all text-body-md">Launch Web</a>
-<a href="download.html" class="hidden md:inline-block bg-primary text-on-primary font-bold px-6 py-2 rounded-full hover:opacity-90 active:scale-95 transition-all text-body-md">Download</a>
-<button id="mobile-menu-btn" class="md:hidden text-on-surface focus:outline-none flex items-center justify-center p-1" aria-label="Toggle mobile menu">
-    <span class="material-symbols-outlined text-2xl">menu</span>
-</button>
-</div>
-</div>
-<!-- Mobile Menu Overlay -->
-<div id="mobile-menu" class="hidden md:hidden fixed top-[73px] left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-slate-200 py-6 px-6 flex flex-col gap-4 z-40 transition-all duration-300">
-    <a class="text-primary font-bold py-2 border-b border-slate-200" href="features.html">Features</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="privacy.html">Privacy</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="help_center.html">Help Center</a>
-    <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors py-2 border-b border-slate-200" href="#">Blog</a>
-    <div class="flex flex-col gap-2 mt-2">
-        <a class="border border-primary text-primary font-bold px-6 py-3 rounded-full text-center hover:bg-primary/10 active:scale-95 transition-all text-body-md block" href="web_app.html">Launch Web</a>
-        <a class="bg-primary text-on-primary font-bold px-6 py-3 rounded-full text-center hover:opacity-90 active:scale-95 transition-all text-body-md block" href="download.html">Download</a>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-logo-wrap"><img src="File/icon/white%20with%20black.png" alt="Cuqter emblem" /></span>
+        <span>Cuqter</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="features.html" class="active">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="help_center.html">Help Center</a>
+        <a href="download.html">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="web_app.html" class="btn btn-ghost desktop-only">Launch Web</a>
+        <a href="download.html" class="btn btn-primary desktop-only">Download v1.5</a>
+        <button class="btn-icon mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
-</div>
-</nav>
-<main class="pt-20">
-<!-- Hero Section -->
-<section class="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden px-6 hero-gradient">
-<div class="glow-effect -top-20 -left-20"></div>
-<div class="glow-effect -bottom-20 -right-20"></div>
-<div class="relative z-10 max-w-5xl mx-auto text-center pt-20">
-<h1 class="font-display-lg text-5xl md:text-7xl font-bold text-text-primary mb-6 tracking-tight">
-                Powerful features for <span class="text-primary">everyone.</span>
-</h1>
-<p class="text-text-secondary font-body-md text-lg md:text-xl max-w-2xl mx-auto mb-16">
-                Next-generation tools designed to bring you closer to what matters. Messaging, calling, and groups reimagined for the digital age.
-            </p>
-<div class="relative max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10 glass-card">
-<img alt="Atmospheric Tech Interface" class="w-full object-cover aspect-video md:aspect-[21/9]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDowkWZf_0BfUmjsTMAoVEFqTH2A2ph4w5FnfOlA5eFBJ6Fs5stmGlP1ti-l2YrhK1bFJ1Jtxpta3FlfRFqPV6K9JaV1O45AjuljR4ph6wAN4SpB70ElxxoRjCut4co5f9gVN2brPYiMPsfyd_Wazln_JINwp_OaG0i7S61Uqm9BskZkNk7tGdDJ6ApMmkrz33r4eou0YaJlSVTEVWw8zqn7ArwvgkFoWvCDOPkhNWYUbVds_J4VRMmmPgmC4fD30FNygVU-Nc05UxS"/>
-</div>
-</div>
-</section>
-<!-- Feature 1: Conversations (using IMAGE_10) -->
-<section class="max-w-7xl mx-auto px-6 py-32 relative">
-<div class="glow-effect top-1/2 left-0 -translate-y-1/2 opacity-50"></div>
-<div class="grid md:grid-cols-2 gap-20 items-center">
-<div class="order-2 md:order-1">
-<div class="relative inline-block">
-<div class="absolute -inset-10 bg-primary/20 blur-3xl rounded-full opacity-40"></div>
-<div class="relative glass-card p-4 rounded-[2.5rem] border border-white/10 shadow-2xl">
-<img alt="User Interface List" class="w-full max-w-[280px] md:max-w-[320px] rounded-[1.8rem]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLNDrPsX1R_nwAg7Bb2zjEoCp3jXtXo57L5h3PoaxMyWi2BU0xR5pTRQhEf3B-BXYdQ4VgAw2L2zyAhZcSF1pogwATBEJ_Oa_z8AneX9laP6OlK1uWxwOv9kOOTQDq2FSvzWKfnSXD9_-JSp33qCOQAhyZjpJclfd2wwCH8gkZ1ACUxAiEtYqUTUTc4KPOVo1m6EMekXmE2Z1DB5fHgqJGNhYKgHqJv8xvEk9UWVJnbgBcSMHQqifwMEOO6TROlA1Bz0CKaxZFfd-Y"/>
-</div>
-</div>
-</div>
-<div class="order-1 md:order-2">
-<span class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Communication</span>
-<h2 class="font-display-lg text-4xl md:text-5xl text-text-primary mb-6">Stay organized, stay connected</h2>
-<p class="text-text-secondary font-body-md text-lg mb-10 leading-relaxed">
-                    A streamlined inbox experience that puts your most important conversations front and center. Intelligent search and categorization make it easy to find any chat in seconds.
-                </p>
-<div class="space-y-6">
-<div class="flex items-start gap-4 p-6 rounded-2xl glass-card transition-transform hover:scale-[1.02]">
-<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">person_search</span>
-<div>
-<h4 class="font-bold text-on-surface mb-1">Universal Search</h4>
-<p class="text-sm text-text-secondary">Find messages, media, and contacts across all your devices instantly.</p>
-</div>
-</div>
-<div class="flex items-start gap-4 p-6 rounded-2xl glass-card transition-transform hover:scale-[1.02]">
-<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">quick_phrases</span>
-<div>
-<h4 class="font-bold text-on-surface mb-1">Instant Reactions</h4>
-<p class="text-sm text-text-secondary">Express yourself with rich media reactions and personalized emotes.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Feature 2: High Fidelity (using IMAGE_11) -->
-<section class="bg-surface-container-low/30 relative py-32 border-y border-slate-200">
-<div class="max-w-7xl mx-auto px-6">
-<div class="grid md:grid-cols-2 gap-20 items-center">
-<div>
-<span class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Privacy First</span>
-<h2 class="font-display-lg text-4xl md:text-5xl text-text-primary mb-6">Crystal clear, totally secure</h2>
-<p class="text-text-secondary font-body-md text-lg mb-10 leading-relaxed">
-                        Every message is end-to-end encrypted. Experience high-definition voice and video calls that never compromise on your privacy.
-                    </p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-<div class="p-8 rounded-3xl glass-card text-center sm:text-left">
-<span class="material-symbols-outlined text-primary text-4xl mb-4">encrypted</span>
-<h4 class="font-bold text-lg mb-2 text-on-surface">E2E Encrypted</h4>
-<p class="text-sm text-text-secondary leading-relaxed">Your data remains yours. We can't read your messages even if we wanted to.</p>
-</div>
-<div class="p-8 rounded-3xl glass-card text-center sm:text-left">
-<span class="material-symbols-outlined text-primary text-4xl mb-4">hd</span>
-<h4 class="font-bold text-lg mb-2 text-on-surface">Ultra HD Video</h4>
-<p class="text-sm text-text-secondary leading-relaxed">Lag-free video conferencing designed for mobile-first connectivity.</p>
-</div>
-</div>
-</div>
-<div class="relative flex justify-center">
-<div class="absolute -inset-20 bg-secondary/10 blur-[100px] rounded-full opacity-30"></div>
-<div class="relative glass-card p-4 rounded-[2.5rem] border border-white/10 shadow-2xl">
-<img alt="Chat Messaging View" class="w-full max-w-[280px] md:max-w-[320px] rounded-[1.8rem]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhbyhuXtwojG8ldA1tBRbLiInfsi5Cuj-SEAruftUk-ciiEW5mwHDUMD-lxm-BdD90VlROq_Tu5FoXPuu_C6Ns8Rp7Aodo6HiggVKYIbgv_VGegDjklUDqBMH8zUjtg2-7lZSijSUOi1zndh7gWPbZSmsai6cKWgjWl1t_zIVFGVSIC-OndBNurpVRSBFROW4N-96Qds_QUE2_VAj_CJmpcarHA3Y7_Of-QO9OPoTsZCZcUZmpkhduTm2RSu_KiU1-OYs3oBPjmJ7e"/>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Feature 3: Personalization (using IMAGE_12) -->
-<section class="max-w-7xl mx-auto px-6 py-32">
-<div class="grid md:grid-cols-2 gap-20 items-center">
-<div class="order-2 md:order-1 flex justify-center">
-<div class="relative">
-<div class="absolute -inset-10 bg-primary/10 blur-3xl rounded-full opacity-40"></div>
-<div class="relative glass-card p-4 rounded-[2.5rem] border border-white/10 shadow-2xl rotate-[-2deg]">
-<img alt="User Profile View" class="w-full max-w-[280px] md:max-w-[320px] rounded-[1.8rem]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBat9N7u0fB6r_DgTV-cjCLxB803QgDnIUB13B8lciLIjPTIW_cHiY1KPfFv00BmgUmlCcarIQqSlUxW45nW9iQm2MYhjCWuPyrul09j1b1_pOSR6IH5wVPyKYksEIzHRu-Umpf3AehvYY5zuTtloSaone-j3FQDRTj9oM1wzcjKGqnJP_i-WQRqYx84eLWdsy0cJdnJSUfFVUOIfBk3G6iveyybNHKoXtsEreNEzJ1EYFkj4yJD_wZ43YnJTk3U3h2vkA8CtPlhI9h"/>
-</div>
-</div>
-</div>
-<div class="order-1 md:order-2">
-<span class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Identity</span>
-<h2 class="font-display-lg text-4xl md:text-5xl text-text-primary mb-6">Make it your own</h2>
-<p class="text-text-secondary font-body-md text-lg mb-10 leading-relaxed">
-                    Express your personality through highly customizable profiles. From premium badges to custom status effects, Cuqter lets you stand out in the digital crowd.
-                </p>
-<ul class="space-y-4">
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="text-on-surface">Verified Profile Status</span>
-</li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
-<span class="text-on-surface">Premium Subscription Plans</span>
-</li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">edit_square</span>
-<span class="text-on-surface">Custom User-Agent &amp; Avatars</span>
-</li>
-</ul>
-</div>
-</div>
-</section>
-<!-- Bento Grid for Performance -->
-<section class="max-w-7xl mx-auto px-6 py-32 relative">
-<div class="glow-effect top-0 right-0 opacity-30"></div>
-<div class="text-center mb-20">
-<h3 class="font-display-lg text-4xl md:text-5xl mb-6">Built for <span class="text-primary">Performance</span></h3>
-<p class="text-text-secondary max-w-xl mx-auto">Engineered from the ground up for speed, reliability, and scale.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="glass-card p-10 rounded-[2.5rem] md:col-span-2 flex flex-col justify-between group hover:border-primary/30 transition-all">
-<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-8">
-<span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">bolt</span>
-</div>
-<div>
-<h4 class="font-display-lg text-2xl mb-3">Global Delivery Network</h4>
-<p class="text-text-secondary leading-relaxed">Messages are routed through our custom high-speed protocol, ensuring sub-100ms latency globally.</p>
-</div>
-</div>
-<div class="bg-primary p-10 rounded-[2.5rem] flex flex-col justify-between shadow-2xl shadow-primary/20 hover:brightness-105 transition-all">
-<div class="w-16 h-16 rounded-2xl bg-on-primary/10 flex items-center justify-center mb-8">
-<span class="material-symbols-outlined text-on-primary text-3xl">dark_mode</span>
-</div>
-<div>
-<h4 class="font-display-lg text-2xl text-on-primary mb-3">Pure Dark Aesthetics</h4>
-<p class="text-on-primary/80 leading-relaxed">A refined "Ethereal Dark" theme that reduces eye strain and looks stunning on OLED screens.</p>
-</div>
-</div>
-<div class="glass-card p-10 rounded-[2.5rem] flex flex-col justify-between group hover:border-primary/30 transition-all">
-<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-8">
-<span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">cloud_sync</span>
-</div>
-<div>
-<h4 class="font-display-lg text-2xl mb-3">Real-time Sync</h4>
-<p class="text-text-secondary leading-relaxed">Zero-delay synchronization across all your logged-in devices instantly.</p>
-</div>
-</div>
-<div class="glass-card p-10 rounded-[2.5rem] md:col-span-2 flex flex-col justify-between group hover:border-primary/30 transition-all">
-<div class="flex justify-between items-start mb-8">
-<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-<span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">group_add</span>
-</div>
-<div class="flex -space-x-3">
-<div class="w-10 h-10 rounded-full border-2 border-surface bg-primary/40 backdrop-blur-md"></div>
-<div class="w-10 h-10 rounded-full border-2 border-surface bg-secondary/40 backdrop-blur-md"></div>
-<div class="w-10 h-10 rounded-full border-2 border-surface bg-tertiary/40 backdrop-blur-md"></div>
-</div>
-</div>
-<div>
-<h4 class="font-display-lg text-2xl mb-3">Massive Scale</h4>
-<p class="text-text-secondary leading-relaxed">Host communities with over 100,000 members. Our architecture handles high-volume traffic without breaking a sweat.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- CTA Section -->
-<section class="max-w-7xl mx-auto px-6 py-32">
-<div class="relative overflow-hidden rounded-[3rem] p-12 md:p-24 text-center glass-card border border-white/10">
-<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
-<div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/10 blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
-<div class="relative z-10 max-w-2xl mx-auto">
-<h2 class="font-display-lg text-4xl md:text-6xl text-text-primary mb-8 tracking-tight">Ready to switch to <span class="text-primary">Cuqter?</span></h2>
-<p class="text-text-secondary text-lg md:text-xl mb-12">Join millions of users who prioritize their privacy and communication quality above all else.</p>
-<div class="flex flex-col sm:flex-row justify-center gap-6">
-<a href="download.html" class="bg-primary text-on-primary px-12 py-5 rounded-full font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/20 inline-block text-center">Download for Free</a>
-<button class="px-12 py-5 rounded-full font-bold text-lg border border-white/10 hover:bg-white/5 active:scale-95 transition-all">Compare Editions</button>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer from COMPONENTS_3 -->
-<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-slate-200 w-full mt-auto">
-<div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
-<div class="col-span-2 md:col-span-1">
-<div class="font-headline-md text-headline-md font-bold text-on-surface mb-4">Cuqter</div>
-<p class="text-text-secondary text-sm">Next-generation communication for the digital age.</p>
-</div>
-<div>
-<h5 class="text-on-surface font-bold mb-4 font-body-sm">Product</h5>
-<ul class="space-y-2">
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="features.html">Features</a></li>
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="#">Blog</a></li>
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="#">Discord</a></li>
-</ul>
-</div>
-<div>
-<h5 class="text-on-surface font-bold mb-4 font-body-sm">Company</h5>
-<ul class="space-y-2">
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="#">Terms of Service</a></li>
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="privacy.html">Privacy Policy</a></li>
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="#">Cookie Settings</a></li>
-</ul>
-</div>
-<div>
-<h5 class="text-on-surface font-bold mb-4 font-body-sm">Download</h5>
-<ul class="space-y-2">
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="#">App Store</a></li>
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="#">Google Play</a></li>
-<li><a class="text-text-secondary hover:text-primary transition-colors duration-200 text-sm" href="#">GitHub</a></li>
-</ul>
-</div>
-</div>
-<div class="max-w-7xl mx-auto px-6 py-6 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
-<div class="font-body-sm text-body-sm text-text-secondary">© 2024 Cuqter Inc. All rights reserved.</div>
-<div class="flex gap-6">
-<a class="text-text-secondary hover:text-primary opacity-80 hover:opacity-100 transition-all" href="#">Twitter</a>
-<a class="text-text-secondary hover:text-primary opacity-80 hover:opacity-100 transition-all" href="#">GitHub</a>
-</div>
-</div>
-</footer>
-<script type="module" src="/js/tilt.js"></script>
-<script>
-    // Micro-interactions for scrolling and reveal
-    window.addEventListener('scroll', () => {
-        const nav = document.querySelector('nav');
-        if (window.scrollY > 20) {
-            nav.classList.add('bg-surface/95', 'shadow-2xl');
-            nav.classList.remove('bg-surface/80');
-        } else {
-            nav.classList.remove('bg-surface/95', 'shadow-2xl');
-            nav.classList.add('bg-surface/80');
-        }
-    });
+  </header>
 
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    };
+  <div class="mobile-nav-panel" id="mobileNavPanel" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="privacy.html">Privacy &amp; Security</a>
+    <a href="download.html">Download</a>
+    <a href="help_center.html">Help Center</a>
+    <div class="mobile-nav-actions">
+      <a href="web_app.html" class="btn btn-ghost">Launch Web</a>
+      <a href="download.html" class="btn btn-primary">Download</a>
+    </div>
+  </div>
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('opacity-100', 'translate-y-0');
-                entry.target.classList.remove('opacity-0', 'translate-y-12');
-            }
-        });
-    }, observerOptions);
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-glow" aria-hidden="true"></div>
+      <div class="container page-hero-inner reveal visible">
+        <span class="section-eyebrow">Cuqter v1.5.119 · Core Capabilities</span>
+        <h1>Everything needed for private, cozy messaging.</h1>
+        <p>Built from the ground up on layered OLED dark surfaces with real-time delivery status, granular privacy controls, and native AI creativity inside your conversations.</p>
+        <div class="page-hero-actions">
+          <a href="download.html" class="btn btn-primary btn-lg">Download Cuqter</a>
+          <a href="web_app.html" class="btn btn-ghost btn-lg">Try Web Client</a>
+        </div>
+      </div>
+    </section>
 
-    document.querySelectorAll('section > div').forEach(el => {
-        el.classList.add('transition-all', 'duration-1000', 'ease-out', 'opacity-0', 'translate-y-12');
-        observer.observe(el);
-    });
+    <section class="section" style="padding-top: 32px;">
+      <div class="container">
+        <div class="split-row reveal">
+          <div class="split-media">
+            <img class="screen-shot" src="File/screens/02_chats.jpg" alt="Cuqter Chats Inbox UI" />
+          </div>
+          <div class="split-copy">
+            <span class="section-eyebrow">01 / Cozy Interface</span>
+            <h2>Zero-clutter inbox with floating pill navigation.</h2>
+            <p>Designed for effortless one-handed navigation on modern tall displays. Search handles instantly, jump straight into voice calls, and glide between Chats, Status, Calls, and Profile using the frosted bottom pill bar.</p>
+            <ul class="spec-list">
+              <li><span class="spec-dot"></span><span>True OLED black background cuts glare and saves battery life.</span></li>
+              <li><span class="spec-dot"></span><span>Stacked quick-action buttons for camera and contacts.</span></li>
+              <li><span class="spec-dot"></span><span>Subtle delivery ticks and voice-call status tags on every row.</span></li>
+            </ul>
+          </div>
+        </div>
 
-    // Mobile menu toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            const icon = menuBtn.querySelector('.material-symbols-outlined');
-            if (icon) {
-                icon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
-            }
-        });
-    }
-</script>
-</body></html>
+        <div class="split-row reverse reveal">
+          <div class="split-media">
+            <img class="screen-shot" src="File/screens/08_chat_room.jpg" alt="Cuqter Live Conversation View" />
+          </div>
+          <div class="split-copy">
+            <span class="section-eyebrow">02 / Conversations</span>
+            <h2>Textured dark chat canvas built for focus.</h2>
+            <p>Every conversation balances contrast and calm. Enjoy crisp rounded bubbles, clean date separators, active presence headers, and an expandable dock supporting attachments, emoji, camera captures, and voice notes.</p>
+            <ul class="spec-list">
+              <li><span class="spec-dot"></span><span>One-tap voice and video calling right from the thread header.</span></li>
+              <li><span class="spec-dot"></span><span>Real-time seen/unseen tick status with toggleable Read Receipts.</span></li>
+              <li><span class="spec-dot"></span><span>Seamless parity with the desktop browser client.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-row reveal">
+          <div class="split-media">
+            <img class="wide-art" src="File/assets/ai_art_engine.jpg" alt="Cuqter AI Image Generator prism visual" />
+          </div>
+          <div class="split-copy">
+            <span class="section-eyebrow">03 / AI Image Generator</span>
+            <h2>Create artwork directly inside your chats.</h2>
+            <p>Skip switching between external design apps. Cuqter’s built-in AI Image Generator turns prompts into shareable artwork inside the conversation composer so creativity stays in flow.</p>
+            <ul class="spec-list">
+              <li><span class="spec-dot"></span><span>Prompt-to-image flow embedded natively in the message bar.</span></li>
+              <li><span class="spec-dot"></span><span>Optimized dark-friendly compression for fast mobile sending.</span></li>
+              <li><span class="spec-dot"></span><span>Try the interactive AI card trigger inside the <a href="web_app.html" style="text-decoration:underline;">Web Client</a>.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-row reverse reveal">
+          <div class="split-media">
+            <img class="screen-shot" src="File/screens/06_security.jpg" alt="Cuqter Security Center screen" />
+          </div>
+          <div class="split-copy">
+            <span class="section-eyebrow">04 / Secure Delivery</span>
+            <h2>Visible, actionable protection for every account.</h2>
+            <p>Instead of burying safety toggles in deep menus, Cuqter tracks your live Security Score right at the top—covering email verification, Two-Step PIN, biometric App Lock, Active Devices, and Login Alerts.</p>
+            <ul class="spec-list">
+              <li><span class="spec-dot"></span><span>Remote logout from logged-in desktop and mobile sessions.</span></li>
+              <li><span class="spec-dot"></span><span>Private Profile toggle hides your handle from global search.</span></li>
+              <li><span class="spec-dot"></span><span>Read the complete model on the <a href="privacy.html" style="text-decoration:underline;">Privacy &amp; Security</a> page.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="cards-3 reveal">
+          <div class="info-card tilt-surface">
+            <div class="info-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+            </div>
+            <h3>Status Updates</h3>
+            <p>Share ephemeral photos, short videos, and notes with your selected audience—no algorithmic feeds or ads.</p>
+          </div>
+          <div class="info-card tilt-surface">
+            <div class="info-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3>Desktop &amp; Mobile Sync</h3>
+            <p>Use the native mobile WebAPK on the go or jump into the responsive browser client on any laptop.</p>
+          </div>
+          <div class="info-card tilt-surface">
+            <div class="info-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Granular Privacy</h3>
+            <p>Independent visibility controls for Profile Photo, Last Seen &amp; Online, About/Bio, and Status Updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="padding-bottom: 64px;">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link" style="margin-bottom:14px;">
+            <span class="brand-logo-wrap"><img src="File/icon/white%20with%20black.png" alt="Cuqter emblem" /></span>
+            <span>Cuqter</span>
+          </a>
+          <p style="font-size:0.88rem; color:var(--text-muted); max-width:34ch; line-height:1.65;">Next-generation private messaging from Beatz.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html#screens">8 App Screens</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="web_app.html">Web Client</a></li>
+            <li><a href="index.html#research">Research Briefs</a></li>
+            <li><a href="help_center.html">Help Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html#terms">Terms of Service</a></li>
+            <li><a href="privacy.html#cookies">Cookie Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Cuqter UI · from Beatz. All rights reserved.</span>
+        <span class="mono">Version 1.5.119 (9)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shell.js"></script>
+  <script src="js/tilt.js"></script>
+</body>
+</html>

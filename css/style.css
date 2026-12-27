@@ -580,16 +580,19 @@ button {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 18px 0 28px;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  padding: 26px 0 36px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
 }
 
 .marquee-track {
   display: flex;
   gap: 22px;
+  padding-right: 22px;
   width: max-content;
-  animation: crawlScreens 46s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: crawlScreens 52s linear infinite;
 }
 
 .marquee-viewport:hover .marquee-track,
@@ -598,29 +601,60 @@ button {
 }
 
 @keyframes crawlScreens {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 11px)); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 .screen-card {
   flex: 0 0 236px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #17171d 0%, #121217 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 26px;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   text-align: left;
-  transition: transform 0.35s var(--ease-spring), border-color 0.25s ease, background 0.25s ease, box-shadow 0.35s ease;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.38s var(--ease-out-expo), border-color 0.25s ease, background 0.25s ease, box-shadow 0.38s ease;
   cursor: pointer;
 }
 
 .screen-card:hover {
-  transform: translateY(-8px);
-  background: var(--bg-card-hover);
+  transform: translate3d(0, -10px, 0) scale(1.015);
+  background: linear-gradient(180deg, #1d1d25 0%, #16161c 100%);
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Smooth directional slide animations for mobile screen & drawer swaps */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.42s var(--ease-out-expo) both;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.42s var(--ease-out-expo) both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+main {
+  animation: pageFadeIn 0.55s var(--ease-out-expo) both;
 }
 
 .screen-card-media {

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (card.id === 'search-results' || card.closest('#article-modal')) return;
 
     card.style.transformStyle = 'preserve-3d';
+    card.style.backfaceVisibility = 'hidden';
 
     card.addEventListener('mousemove', (e) => {
       if (window.innerWidth < 768) return;
@@ -19,12 +20,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = ((centerY - y) / centerY) * 5;
-      const rotateY = ((x - centerX) / centerX) * 5;
+      const rotateX = ((centerY - y) / centerY) * 3;
+      const rotateY = ((x - centerX) / centerX) * 3;
 
-      card.style.transition = 'transform 0.12s ease-out, box-shadow 0.2s ease-out';
-      card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      card.style.boxShadow = '0 24px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14)';
+      card.style.transition = 'transform 0.14s ease-out, box-shadow 0.25s ease-out';
+      card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(0, -4px, 0)`;
+      card.style.boxShadow = '0 24px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12)';
     });
 
     card.addEventListener('mouseleave', () => {

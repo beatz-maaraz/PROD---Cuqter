@@ -381,6 +381,12 @@ function initDeviceSwitcher() {
     });
   });
 
+  // Preload all 8 screenshots so slide changes have zero flash/flicker
+  CUQTER_SCREENS.forEach(s => {
+    const pre = new Image();
+    pre.src = s.img;
+  });
+
   if (tabsWrap) {
     CUQTER_SCREENS.forEach((screen, idx) => {
       const tab = document.createElement('button');
@@ -393,21 +399,22 @@ function initDeviceSwitcher() {
   }
 
   document.getElementById('prevMobileScreen')?.addEventListener('click', () => {
-    renderMobileScreen((currentMobileIdx - 1 + CUQTER_SCREENS.length) % CUQTER_SCREENS.length);
+    renderMobileScreen((currentMobileIdx - 1 + CUQTER_SCREENS.length) % CUQTER_SCREENS.length, 'left');
   });
 
   document.getElementById('nextMobileScreen')?.addEventListener('click', () => {
-    renderMobileScreen((currentMobileIdx + 1) % CUQTER_SCREENS.length);
+    renderMobileScreen((currentMobileIdx + 1) % CUQTER_SCREENS.length, 'right');
   });
 
   document.getElementById('inspectCurrentScreenBtn')?.addEventListener('click', () => {
     openScreenDrawer(currentMobileIdx);
   });
 
-  renderMobileScreen(currentMobileIdx);
+  renderMobileScreen(currentMobileIdx, 'right');
 }
 
-function renderMobileScreen(idx) {
+function renderMobileScreen(idx, dirOverride) {
+  const dir = dirOverride || (idx >= currentMobileIdx ? 'right' : 'left');
   currentMobileIdx = idx;
   const screen = CUQTER_SCREENS[idx];
   const img = document.getElementById('activePhoneImg');
@@ -415,16 +422,15 @@ function renderMobileScreen(idx) {
   const title = document.getElementById('activeScreenTitle');
   const desc = document.getElementById('activeScreenDesc');
   const bullets = document.getElementById('activeScreenBullets');
+  const copyWrap = document.querySelector('.mobile-detail-copy');
+  const animClass = dir === 'left' ? 'slide-in-left' : 'slide-in-right';
 
   if (img) {
-    img.style.opacity = '0.35';
-    img.style.transform = 'scale(0.985)';
-    setTimeout(() => {
-      img.src = screen.img;
-      img.alt = screen.title;
-      img.style.opacity = '1';
-      img.style.transform = 'scale(1)';
-    }, 120);
+    img.classList.remove('slide-in-left', 'slide-in-right');
+    img.src = screen.img;
+    img.alt = screen.title;
+    void img.offsetWidth; // trigger reflow for smooth restart
+    img.classList.add(animClass);
   }
   if (tag) tag.textContent = `Screen ${screen.index} / 08`;
   if (title) title.textContent = screen.title;
@@ -433,6 +439,11 @@ function renderMobileScreen(idx) {
     bullets.innerHTML = screen.bullets
       .map(b => `<div class="feature-bullet"><strong>${b.title}</strong><span>${b.sub}</span></div>`)
       .join('');
+  }
+  if (copyWrap) {
+    copyWrap.classList.remove('slide-in-left', 'slide-in-right');
+    void copyWrap.offsetWidth;
+    copyWrap.classList.add(animClass);
   }
 
   document.querySelectorAll('#mobileScreenTabs .screen-tab-btn').forEach((tab, i) => {
