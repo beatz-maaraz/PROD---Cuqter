@@ -1,44 +1,36 @@
-// Premium 3D Tilt Hover Animation for Cards
+// Refined 3D Tilt Hover Animation for Cards & Studio Frames
 document.addEventListener('DOMContentLoaded', () => {
-    const cards = document.querySelectorAll('.bento-card, .glass-panel, .glass-card');
-    
-    cards.forEach(card => {
-        // Exclude interactive search dropdown or specific overlays
-        if (card.id === 'search-results' || card.closest('#article-modal')) return;
+  // Respect reduced motion preference
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        // Apply smooth transition styling
-        card.style.transition = 'transform 0.1s ease-out, box-shadow 0.2s ease-out, background-color 0.3s ease';
-        card.style.transformStyle = 'preserve-3d';
-        
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position within element
-            const y = e.clientY - rect.top;  // y position within element
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            // Calculate rotation values (max 8 degrees tilt)
-            const rotateX = ((centerY - y) / centerY) * 8;
-            const rotateY = ((x - centerX) / centerX) * 8;
-            
-            // Apply 3D rotation and translation
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-            
-            // Set dynamic shadow glow based on tilt direction
-            card.style.boxShadow = `0 20px 45px rgba(0, 0, 0, 0.45), 0 0 25px rgba(216, 202, 255, 0.08)`;
-        });
-        
-        card.addEventListener('mouseleave', () => {
-            // Smoothly snap back to default state
-            card.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease-out';
-            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-            card.style.boxShadow = '';
-            
-            // Reset transition for mousemove reactivity after snapping back
-            setTimeout(() => {
-                card.style.transition = 'transform 0.1s ease-out, box-shadow 0.2s ease-out, background-color 0.3s ease';
-            }, 500);
-        });
+  const cards = document.querySelectorAll('.tilt-surface, .bento-card, .glass-panel, .glass-card');
+
+  cards.forEach(card => {
+    if (card.id === 'search-results' || card.closest('#article-modal')) return;
+
+    card.style.transformStyle = 'preserve-3d';
+
+    card.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 768) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((centerY - y) / centerY) * 5;
+      const rotateY = ((x - centerX) / centerX) * 5;
+
+      card.style.transition = 'transform 0.12s ease-out, box-shadow 0.2s ease-out';
+      card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      card.style.boxShadow = '0 24px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14)';
     });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease-out';
+      card.style.transform = '';
+      card.style.boxShadow = '';
+    });
+  });
 });
